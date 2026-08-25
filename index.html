@@ -1,61 +1,795 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-  <base href="/">
-
   <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  
+  <!-- Primary SEO Meta Tags -->
+  <title>Rakesh Giri | Flutter Developer · Mobile & Web Portfolio</title>
+  <meta name="title" content="Rakesh Giri | Flutter Developer · Mobile & Web Portfolio">
+  <meta name="description" content="Portfolio of Rakesh Giri, Flutter Developer with 2+ years of experience and 3 live mobile applications on Google Play Store (NECX, Sargam FM, Bainabatta). Expertise in Flutter, Dart, Riverpod, Firebase, and Clean Architecture.">
+  <meta name="keywords" content="Rakesh Giri, Flutter Developer, Mobile App Developer, Dart, Riverpod, BLoC, Firebase, Android, iOS, Web Development, Google Play Store, NECX, Sargam FM, Bainabatta, Nepal">
+  <meta name="author" content="Rakesh Giri">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.girirakesh.com.np/">
+
+  <!-- Google AdSense Verification -->
   <meta name="google-adsense-account" content="ca-pub-6412025947774744">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6412025947774744" crossorigin="anonymous"></script>
 
-  <!-- iOS meta tags & icons -->
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="my_portfolio">
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.girirakesh.com.np/">
+  <meta property="og:title" content="Rakesh Giri | Flutter Developer · Mobile & Web">
+  <meta property="og:description" content="Flutter Developer with 2+ years of hands-on experience designing, developing, and publishing production-ready mobile applications on Google Play Store.">
+  <meta property="og:image" content="https://www.girirakesh.com.np/assets/assets/me.png">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://www.girirakesh.com.np/">
+  <meta property="twitter:title" content="Rakesh Giri | Flutter Developer · Mobile & Web">
+  <meta property="twitter:description" content="Flutter Developer with 2+ years of hands-on experience designing, developing, and publishing production-ready mobile applications on Google Play Store.">
+  <meta property="twitter:image" content="https://www.girirakesh.com.np/assets/assets/me.png">
+
+  <!-- Favicon & Icons -->
+  <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <title>my_portfolio</title>
-  <link rel="manifest" href="manifest.json">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
 
-  <script>
-    // The value below is injected by flutter build, do not touch.
-    const serviceWorkerVersion = "3284719992";
+  <!-- JSON-LD Structured Data Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Rakesh Giri",
+    "jobTitle": "Flutter Developer",
+    "url": "https://www.girirakesh.com.np",
+    "image": "https://www.girirakesh.com.np/assets/assets/me.png",
+    "sameAs": [
+      "https://github.com/Rakesh7714",
+      "https://www.linkedin.com/in/rakesh-giri-1777ab209/",
+      "https://www.facebook.com/rakesh7714/",
+      "https://www.instagram.com/_rakesh_2ll/"
+    ],
+    "knowsAbout": ["Flutter", "Dart", "Riverpod", "BLoC", "Firebase", "Python", "Django", "Mobile App Development", "Clean Architecture", "Google Play Store Publishing"],
+    "description": "Flutter Developer with 2+ years of hands-on experience designing, developing, and publishing production-ready mobile applications on Google Play Store."
+  }
   </script>
-  <!-- This script adds the flutter initialization JS code -->
-  <script src="flutter.js" defer></script>
 </head>
 <body>
-  <script>
-    window.addEventListener('load', function(ev) {
-      // Download main.dart.js
-      _flutter.loader.loadEntrypoint({
-        serviceWorker: {
-          serviceWorkerVersion: serviceWorkerVersion,
-        },
-        onEntrypointLoaded: function(engineInitializer) {
-          engineInitializer.initializeEngine().then(function(appRunner) {
-            appRunner.runApp();
-          });
-        }
-      });
-    });
-  </script>
+
+  <!-- Background Ambient Glow -->
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#hero" class="logo">
+        <span class="logo-badge">&lt;RG /&gt;</span>
+        <span>Rakesh Giri</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#articles" class="nav-link">Articles</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
+          <li><a href="#contact" class="btn-cta"><i class="fas fa-paper-plane"></i> Contact Me</a></li>
+        </ul>
+      </nav>
+
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span class="pulse"></span>
+              Available for Flutter & Mobile Projects
+            </div>
+
+            <h1 class="hero-title">
+              Hi, I am <span class="gradient-text">Rakesh Giri</span>
+            </h1>
+            <h2 class="hero-subtitle">
+              Flutter Developer · Mobile &amp; Web Architect
+            </h2>
+
+            <p class="hero-bio">
+              Passionate Flutter Developer with <strong>2+ years of hands-on experience</strong> designing, developing, and publishing production-ready applications on <strong>Google Play Store</strong>. Delivered 3 live apps — including 2 solo-built products and 1 client project — with real users actively using them.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn-cta">
+                <i class="fas fa-layer-group"></i> View Live Apps
+              </a>
+              <a href="#contact" class="btn-secondary">
+                <i class="fas fa-envelope"></i> Let's Talk
+              </a>
+              <a href="https://github.com/Rakesh7714" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                <i class="fab fa-github"></i> GitHub Profile
+              </a>
+            </div>
+
+            <div class="hero-stats">
+              <div class="stat-item">
+                <h3>3+</h3>
+                <p>Live Play Store Apps</p>
+              </div>
+              <div class="stat-item">
+                <h3>2+</h3>
+                <p>Years Experience</p>
+              </div>
+              <div class="stat-item">
+                <h3>100%</h3>
+                <p>Delivery Quality</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="avatar-wrapper">
+              <div class="avatar-glow"></div>
+              <div class="avatar-img-container">
+                <img src="assets/assets/me.png" alt="Rakesh Giri - Flutter Developer" loading="eager">
+              </div>
+              <div class="floating-badge floating-badge-1">
+                <i class="fab fa-google-play" style="color: #00875a;"></i>
+                <span>3 Play Store Apps</span>
+              </div>
+              <div class="floating-badge floating-badge-2">
+                <i class="fab fa-flutter" style="color: #38bdf8;"></i>
+                <span>Riverpod &amp; BLoC Expert</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Professional Summary / About Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Professional Summary</span>
+          <h2 class="section-title">Engineering Scalable Mobile Experiences</h2>
+          <p class="section-subtitle">Bridging user-centric design with clean, high-performance architecture</p>
+        </div>
+
+        <div class="glass-card">
+          <p style="font-size: 1.12rem; line-height: 1.8; color: #cbd5e1; margin-bottom: 1.5rem;">
+            I specialize in crafting cross-platform mobile and web applications using <strong>Flutter &amp; Dart</strong>. With deep expertise in <strong>MVVM / Clean Architecture</strong>, robust state management (<strong>Riverpod, BLoC, GetX</strong>), and seamless cloud integration (<strong>Firebase, Supabase, REST APIs</strong>), I build resilient products from initial architecture to full Play Store publishing and lifecycle management.
+          </p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+            <div style="display: flex; gap: 1rem; align-items: flex-start;">
+              <div class="skill-icon-box" style="width: 42px; height: 42px; font-size: 1.1rem;"><i class="fas fa-code-branch"></i></div>
+              <div>
+                <h4 style="font-size: 1.05rem; margin-bottom: 0.25rem;">Clean Architecture</h4>
+                <p style="font-size: 0.9rem; color: var(--text-dim);">Repository pattern, testability, and decoupled layers.</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: flex-start;">
+              <div class="skill-icon-box" style="width: 42px; height: 42px; font-size: 1.1rem;"><i class="fas fa-cloud"></i></div>
+              <div>
+                <h4 style="font-size: 1.05rem; margin-bottom: 0.25rem;">Full Backend Sync</h4>
+                <p style="font-size: 0.9rem; color: var(--text-dim);">Firebase Auth, Firestore, Supabase, &amp; Django REST.</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: flex-start;">
+              <div class="skill-icon-box" style="width: 42px; height: 42px; font-size: 1.1rem;"><i class="fas fa-rocket"></i></div>
+              <div>
+                <h4 style="font-size: 1.05rem; margin-bottom: 0.25rem;">Store Deployment</h4>
+                <p style="font-size: 0.9rem; color: var(--text-dim);">App signing, versioning, release tracks, &amp; compliance.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills Matrix -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Technical Competencies</span>
+          <h2 class="section-title">Skills &amp; Tech Stack</h2>
+          <p class="section-subtitle">Modern toolchains and frameworks I utilize in production</p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Card 1: Languages & Frameworks -->
+          <div class="glass-card skill-card">
+            <div class="skill-card-header">
+              <div class="skill-icon-box"><i class="fas fa-code"></i></div>
+              <h3>Languages &amp; Frameworks</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-pill">Dart</span>
+              <span class="skill-pill">Flutter (Mobile &amp; Web)</span>
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">Django</span>
+              <span class="skill-pill">Django REST Framework</span>
+              <span class="skill-pill">HTML5 / CSS3 / JS</span>
+            </div>
+          </div>
+
+          <!-- Card 2: State Management -->
+          <div class="glass-card skill-card">
+            <div class="skill-card-header">
+              <div class="skill-icon-box"><i class="fas fa-cubes"></i></div>
+              <h3>State Management</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-pill">Riverpod</span>
+              <span class="skill-pill">BLoC Pattern</span>
+              <span class="skill-pill">GetX</span>
+              <span class="skill-pill">ChangeNotifier</span>
+              <span class="skill-pill">Stateful / Reactive UI</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Backend & Cloud -->
+          <div class="glass-card skill-card">
+            <div class="skill-card-header">
+              <div class="skill-icon-box"><i class="fas fa-database"></i></div>
+              <h3>Backend &amp; Cloud</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-pill">RESTful APIs</span>
+              <span class="skill-pill">Firebase Authentication</span>
+              <span class="skill-pill">Cloud Firestore</span>
+              <span class="skill-pill">Firebase Hosting</span>
+              <span class="skill-pill">Push Notifications (FCM)</span>
+              <span class="skill-pill">Supabase</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Tools & Platforms -->
+          <div class="glass-card skill-card">
+            <div class="skill-card-header">
+              <div class="skill-icon-box"><i class="fas fa-tools"></i></div>
+              <h3>Tools &amp; Platforms</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-pill">Google Play Console</span>
+              <span class="skill-pill">Android Studio</span>
+              <span class="skill-pill">VS Code</span>
+              <span class="skill-pill">Git &amp; GitHub</span>
+              <span class="skill-pill">Postman</span>
+              <span class="skill-pill">Figma / Canva</span>
+            </div>
+          </div>
+
+          <!-- Card 5: Architecture & Design -->
+          <div class="glass-card skill-card">
+            <div class="skill-card-header">
+              <div class="skill-icon-box"><i class="fas fa-sitemap"></i></div>
+              <h3>Architecture &amp; Design</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-pill">MVVM Architecture</span>
+              <span class="skill-pill">Clean Architecture</span>
+              <span class="skill-pill">Repository Pattern</span>
+              <span class="skill-pill">Responsive &amp; Adaptive UI</span>
+              <span class="skill-pill">Component Modularity</span>
+            </div>
+          </div>
+
+          <!-- Card 6: Professional Soft Skills -->
+          <div class="glass-card skill-card">
+            <div class="skill-card-header">
+              <div class="skill-icon-box"><i class="fas fa-users-gear"></i></div>
+              <h3>Professional Soft Skills</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-pill">Client Communication</span>
+              <span class="skill-pill">Problem Solving</span>
+              <span class="skill-pill">Time Management</span>
+              <span class="skill-pill">Team Collaboration</span>
+              <span class="skill-pill">Agile Delivery</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Professional Experience Timeline -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Career Journey</span>
+          <h2 class="section-title">Professional Experience</h2>
+          <p class="section-subtitle">Real-world production development and client project delivery</p>
+        </div>
+
+        <div class="timeline">
+          <!-- Experience Item 1 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="glass-card">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="timeline-role">Flutter Developer</h3>
+                  <span class="timeline-company">Client Projects (Freelance)</span>
+                </div>
+                <span class="timeline-date">February 2025 – Present</span>
+              </div>
+              <div class="timeline-body">
+                <ul>
+                  <li>Delivered responsive, adaptive UI following Flutter best practices for client-facing mobile applications.</li>
+                  <li>Implemented continuous UI/UX improvements based on direct client feedback, testing cycles, and design reviews.</li>
+                  <li>Integrated real-time streaming, RESTful API endpoints, and cloud data synchronizations for production apps.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience Item 2 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="glass-card">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="timeline-role">Flutter Developer — Intern &amp; Freelance</h3>
+                  <span class="timeline-company">OurFreelancerCommunity</span>
+                </div>
+                <span class="timeline-date">June 2023 – March 2024</span>
+              </div>
+              <div class="timeline-body">
+                <ul>
+                  <li>Developed and maintained Flutter-based web and mobile UI components for a live freelance marketplace platform.</li>
+                  <li>Integrated REST APIs and Firebase services into production Flutter applications with secure token authentication.</li>
+                  <li>Improved UI responsiveness and performance benchmarks across multiple screen sizes and device configurations.</li>
+                  <li>Collaborated closely with backend engineers to define API contracts and ensure optimal data serialization.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Portfolio Showcase</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">Production apps live on Google Play Store &amp; cutting-edge web applications</p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="project-filter-tabs">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="playstore">🚀 Play Store Live</button>
+          <button class="filter-btn" data-filter="client">💼 Client Projects</button>
+          <button class="filter-btn" data-filter="web">🌐 Web &amp; Tools</button>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: NECX -->
+          <div class="glass-card project-card" data-category="playstore">
+            <div class="project-thumbnail">
+              <img src="assets/assets/projects/pharmacynotes.png" alt="NECX Exam Preparation App">
+              <span class="badge-playstore"><i class="fab fa-google-play"></i> Live on Play Store</span>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">NECX – Nepal Engineering Council Prep</h3>
+              <p class="project-desc">
+                Designed, developed, and independently published a comprehensive educational Flutter application for engineering students preparing for the Nepal Engineering Council license exam. Features interactive quizzes, study notes, past questions, and push reminder notifications.
+              </p>
+              <div class="project-tech-stack">
+                <span class="tech-tag">Flutter</span>
+                <span class="tech-tag">Dart</span>
+                <span class="tech-tag">Firebase Auth</span>
+                <span class="tech-tag">Firestore</span>
+                <span class="tech-tag">Supabase</span>
+                <span class="tech-tag">Riverpod</span>
+                <span class="tech-tag">FCM</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://play.google.com/store/search?q=NECX&c=apps" target="_blank" rel="noopener noreferrer" class="btn-project playstore">
+                  <i class="fab fa-google-play"></i> Play Store
+                </a>
+                <a href="https://github.com/Rakesh7714" target="_blank" rel="noopener noreferrer" class="btn-project">
+                  <i class="fab fa-github"></i> Source
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2: Sargam FM -->
+          <div class="glass-card project-card" data-category="playstore client">
+            <div class="project-thumbnail">
+              <img src="assets/assets/flutter_banner.png" alt="Sargam FM Live Radio Streaming App">
+              <span class="badge-playstore"><i class="fab fa-google-play"></i> Live on Play Store</span>
+              <span class="badge-client"><i class="fas fa-handshake"></i> Client App</span>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Sargam FM – Live Radio Streaming</h3>
+              <p class="project-desc">
+                Developed and delivered a production Flutter-based live radio streaming app for a client radio station from specification to launch. Implemented background audio streaming, lock-screen media controls, and responsive UI branding.
+              </p>
+              <div class="project-tech-stack">
+                <span class="tech-tag">Flutter</span>
+                <span class="tech-tag">Dart</span>
+                <span class="tech-tag">Audio Streaming</span>
+                <span class="tech-tag">Firebase</span>
+                <span class="tech-tag">Responsive UI</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://play.google.com/store/search?q=Sargam+FM&c=apps" target="_blank" rel="noopener noreferrer" class="btn-project playstore">
+                  <i class="fab fa-google-play"></i> Play Store
+                </a>
+                <a href="https://github.com/Rakesh7714/sargam_fm" target="_blank" rel="noopener noreferrer" class="btn-project">
+                  <i class="fab fa-github"></i> Repository
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3: Bainabatta -->
+          <div class="glass-card project-card" data-category="playstore client">
+            <div class="project-thumbnail">
+              <img src="assets/assets/projects/electronicApp.jpg" alt="Bainabatta E-Commerce App">
+              <span class="badge-playstore"><i class="fab fa-google-play"></i> Live on Play Store</span>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Bainabatta – Live E-Commerce App</h3>
+              <p class="project-desc">
+                Contributed to a live commercial e-commerce application actively used by real customers on the Google Play Store. Redesigned key UI flows for enhanced user experience, integrated REST APIs, and resolved critical production stability issues.
+              </p>
+              <div class="project-tech-stack">
+                <span class="tech-tag">Flutter</span>
+                <span class="tech-tag">REST API</span>
+                <span class="tech-tag">State Management</span>
+                <span class="tech-tag">Responsive UI</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://play.google.com/store/search?q=Bainabatta&c=apps" target="_blank" rel="noopener noreferrer" class="btn-project playstore">
+                  <i class="fab fa-google-play"></i> Play Store
+                </a>
+                <a href="https://github.com/Rakesh7714" target="_blank" rel="noopener noreferrer" class="btn-project">
+                  <i class="fas fa-info-circle"></i> Details
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4: HamroBusTicket UI -->
+          <div class="glass-card project-card" data-category="client web">
+            <div class="project-thumbnail">
+              <img src="assets/assets/projects/busticket.png" alt="HamroBusTicket Booking System">
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">HamroBusTicket – Booking System UI</h3>
+              <p class="project-desc">
+                Modern UI/UX architecture and responsive booking interface designed for seamless bus ticket reservations, seat selection, and digital ticket generation.
+              </p>
+              <div class="project-tech-stack">
+                <span class="tech-tag">Flutter</span>
+                <span class="tech-tag">Seat Matrix UI</span>
+                <span class="tech-tag">State Management</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/Rakesh7714" target="_blank" rel="noopener noreferrer" class="btn-project">
+                  <i class="fab fa-github"></i> Repository
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 5: ChatGPT AI Clone -->
+          <div class="glass-card project-card" data-category="web">
+            <div class="project-thumbnail">
+              <img src="assets/assets/projects/chatgptc.png" alt="ChatGPT Clone AI Application">
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">ChatGPT AI Assistant Application</h3>
+              <p class="project-desc">
+                Interactive conversational AI application integrating OpenAI API endpoints with real-time text streaming, markdown parsing, and customizable model parameters.
+              </p>
+              <div class="project-tech-stack">
+                <span class="tech-tag">Flutter</span>
+                <span class="tech-tag">OpenAI API</span>
+                <span class="tech-tag">Streams</span>
+                <span class="tech-tag">Markdown UI</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/Rakesh7714" target="_blank" rel="noopener noreferrer" class="btn-project">
+                  <i class="fab fa-github"></i> Source Code
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 6: COVID Tracker & Forecast App -->
+          <div class="glass-card project-card" data-category="web">
+            <div class="project-thumbnail">
+              <img src="assets/assets/projects/coronaApp.jpeg" alt="COVID-19 Tracker App">
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">COVID-19 Live Tracker &amp; Analytics</h3>
+              <p class="project-desc">
+                Real-time pandemic case tracking application leveraging global health APIs to display interactive country charts, statistical forecasts, and health advisories.
+              </p>
+              <div class="project-tech-stack">
+                <span class="tech-tag">Flutter</span>
+                <span class="tech-tag">REST API</span>
+                <span class="tech-tag">Charts</span>
+                <span class="tech-tag">Geolocation</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/Rakesh7714/CovidTracker-App" target="_blank" rel="noopener noreferrer" class="btn-project">
+                  <i class="fab fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Articles & Case Studies (Crucial for AdSense & SEO Content) -->
+    <section class="section" id="articles">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Engineering Insights</span>
+          <h2 class="section-title">Technical Articles &amp; Case Studies</h2>
+          <p class="section-subtitle">Deep dives into mobile architecture, real-time streaming, and cloud integration</p>
+        </div>
+
+        <div class="articles-grid">
+          <!-- Article 1 -->
+          <article class="glass-card article-card">
+            <div class="article-meta">
+              <span><i class="fas fa-calendar-alt"></i> August 2026</span>
+              <span><i class="fas fa-clock"></i> 6 min read</span>
+            </div>
+            <h3 class="article-title">Building Production-Ready Flutter Apps with Clean Architecture &amp; Riverpod</h3>
+            <p class="article-excerpt">
+              Discover how isolating domain entities, data repositories, and UI presentation layers with Riverpod state management creates resilient, testable, and highly maintainable Flutter codebases.
+            </p>
+            <div class="article-read-more" data-article="article-1">
+              Read Complete Article <i class="fas fa-arrow-right"></i>
+            </div>
+          </article>
+
+          <!-- Article 2 -->
+          <article class="glass-card article-card">
+            <div class="article-meta">
+              <span><i class="fas fa-calendar-alt"></i> August 2026</span>
+              <span><i class="fas fa-clock"></i> 5 min read</span>
+            </div>
+            <h3 class="article-title">Real-Time Audio Streaming in Flutter: Architecture &amp; Best Practices</h3>
+            <p class="article-excerpt">
+              A comprehensive technical case study based on the development of the Sargam FM app, covering lock-screen playback controllers, audio caching, and handling intermittent network connections.
+            </p>
+            <div class="article-read-more" data-article="article-2">
+              Read Complete Article <i class="fas fa-arrow-right"></i>
+            </div>
+          </article>
+
+          <!-- Article 3 -->
+          <article class="glass-card article-card">
+            <div class="article-meta">
+              <span><i class="fas fa-calendar-alt"></i> August 2026</span>
+              <span><i class="fas fa-clock"></i> 7 min read</span>
+            </div>
+            <h3 class="article-title">Exploring the Fusion of Flutter &amp; AI in Modern Mobile Applications</h3>
+            <p class="article-excerpt">
+              Examining practical methodologies for integrating on-device machine learning with TensorFlow Lite and cloud LLM APIs to create smart, predictive user interfaces in mobile apps.
+            </p>
+            <div class="article-read-more" data-article="article-3">
+              Read Complete Article <i class="fas fa-arrow-right"></i>
+            </div>
+          </article>
+
+          <!-- Article 4 -->
+          <article class="glass-card article-card">
+            <div class="article-meta">
+              <span><i class="fas fa-calendar-alt"></i> August 2026</span>
+              <span><i class="fas fa-clock"></i> 5 min read</span>
+            </div>
+            <h3 class="article-title">Backend Strategy for Mobile Developers: Firebase vs Supabase vs Django REST</h3>
+            <p class="article-excerpt">
+              A practical comparison for mobile architects when deciding between Backend-as-a-Service (BaaS) and custom backend frameworks like Django REST Framework for scalability and data security.
+            </p>
+            <div class="article-read-more" data-article="article-4">
+              Read Complete Article <i class="fas fa-arrow-right"></i>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Languages Section -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Academic Background</span>
+          <h2 class="section-title">Education &amp; Languages</h2>
+          <p class="section-subtitle">Foundations in Computer Science and communication</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+          <div class="glass-card">
+            <div class="skill-card-header">
+              <div class="skill-icon-box"><i class="fas fa-graduation-cap"></i></div>
+              <h3>Degrees &amp; Certifications</h3>
+            </div>
+            <div style="margin-top: 1rem;">
+              <div style="margin-bottom: 1.5rem;">
+                <h4 style="font-size: 1.1rem; color: #fff;">Bachelor of Technology in Computer Science Engineering</h4>
+                <p style="color: var(--primary-glow); font-weight: 500;">Bhagwant University (India)</p>
+                <p style="font-size: 0.85rem; color: var(--text-dim); font-family: var(--font-mono);">2019 – 2023</p>
+              </div>
+              <div>
+                <h4 style="font-size: 1.1rem; color: #fff;">+2 Science</h4>
+                <p style="color: var(--primary-glow); font-weight: 500;">Patan Nist</p>
+                <p style="font-size: 0.85rem; color: var(--text-dim); font-family: var(--font-mono);">Graduated 2019</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="skill-card-header">
+              <div class="skill-icon-box"><i class="fas fa-language"></i></div>
+              <h3>Languages &amp; Fluency</h3>
+            </div>
+            <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem;">
+              <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
+                  <strong style="color: #fff;">Nepali</strong>
+                  <span style="color: var(--primary-glow); font-size: 0.85rem;">Native</span>
+                </div>
+                <div style="width: 100%; height: 8px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden;">
+                  <div style="width: 100%; height: 100%; background: var(--gradient-hero);"></div>
+                </div>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
+                  <strong style="color: #fff;">English</strong>
+                  <span style="color: var(--primary-glow); font-size: 0.85rem;">Fluent Professional</span>
+                </div>
+                <div style="width: 100%; height: 8px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden;">
+                  <div style="width: 90%; height: 100%; background: var(--gradient-hero);"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Get In Touch</span>
+          <h2 class="section-title">Let's Build Something Great</h2>
+          <p class="section-subtitle">Open for freelance opportunities, full-time roles, and consulting</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="glass-card contact-info-card">
+            <h3 style="font-size: 1.45rem; margin-bottom: 0.5rem;">Contact Details</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">
+              Feel free to reach out directly via email, phone, or any of the social channels below. I respond promptly!
+            </p>
+
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+              <div class="contact-details">
+                <h4>Email</h4>
+                <a href="mailto:rakeshgirirg224@gmail.com">rakeshgirirg224@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+              <div class="contact-details">
+                <h4>Phone / WhatsApp</h4>
+                <a href="tel:+9779804714110">+977 9804714110</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-globe"></i></div>
+              <div class="contact-details">
+                <h4>Website</h4>
+                <a href="https://www.girirakesh.com.np" target="_blank" rel="noopener noreferrer">girirakesh.com.np</a>
+              </div>
+            </div>
+
+            <div class="social-links">
+              <a href="https://github.com/Rakesh7714" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/rakesh-giri-1777ab209/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="https://www.facebook.com/rakesh7714/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="https://www.instagram.com/_rakesh_2ll/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <form class="contact-form" id="contact-form">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" class="form-control" placeholder="John Doe" required>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Your Email</label>
+                <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Your Message</label>
+                <textarea id="message" class="form-control" placeholder="Tell me about your project or opportunity..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn-cta" style="width: 100%; justify-content: center; padding: 0.9rem;">
+                <i class="fas fa-paper-plane"></i> Send Direct Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Article Modal -->
+  <div class="modal-overlay" id="article-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close" aria-label="Close Article Modal">&times;</button>
+      <div class="article-meta" id="modal-date" style="margin-bottom: 0.5rem;"></div>
+      <h2 id="modal-title" style="font-size: 1.75rem; margin-bottom: 1.5rem; color: #fff;"></h2>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="logo">
+        <span class="logo-badge">&lt;RG /&gt;</span>
+        <span>Rakesh Giri</span>
+      </div>
+      <p class="footer-text">
+        © 2026 Rakesh Giri. All rights reserved. Built with precision for Mobile &amp; Web.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
 </body>
 </html>
