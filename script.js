@@ -11,13 +11,19 @@
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
+  const renderIcons = () => {
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  };
+
   // Light / Dark Theme Toggle
   const themeToggle = document.getElementById('theme-toggle');
   const updateThemeIcon = (theme) => {
     if (!themeToggle) return;
-    const icon = themeToggle.querySelector('i');
-    if (!icon) return;
-    icon.className = theme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+    const iconName = theme === 'light' ? 'moon' : 'sun';
+    themeToggle.innerHTML = `<i data-lucide="${iconName}"></i>`;
+    renderIcons();
   };
 
   updateThemeIcon(document.documentElement.getAttribute('data-theme') || 'dark');
@@ -39,29 +45,31 @@ document.addEventListener('DOMContentLoaded', () => {
   // Mobile Navigation Drawer Toggle
   const mobileToggle = document.getElementById('mobile-toggle');
   const navLinks = document.getElementById('nav-links');
-  
+
+  const setMobileMenuIcon = (isOpen) => {
+    if (!mobileToggle) return;
+    mobileToggle.setAttribute('aria-expanded', String(isOpen));
+    mobileToggle.innerHTML = `<i data-lucide="${isOpen ? 'x' : 'menu'}"></i>`;
+    renderIcons();
+  };
+
   if (mobileToggle && navLinks) {
     mobileToggle.addEventListener('click', () => {
-      navLinks.classList.toggle('active');
-      const icon = mobileToggle.querySelector('i');
-      if (icon) {
-        if (navLinks.classList.contains('active')) {
-          icon.className = 'fas fa-times';
-        } else {
-          icon.className = 'fas fa-bars';
-        }
-      }
+      const isOpen = navLinks.classList.toggle('active');
+      setMobileMenuIcon(isOpen);
     });
 
     // Close mobile menu on link click
     document.querySelectorAll('.nav-link').forEach(link => {
       link.addEventListener('click', () => {
         navLinks.classList.remove('active');
-        const icon = mobileToggle.querySelector('i');
-        if (icon) icon.className = 'fas fa-bars';
+        setMobileMenuIcon(false);
       });
     });
   }
+
+  // Initial Lucide icon render across page
+  renderIcons();
 
   // Active Link on Scroll (Intersection Observer)
   const sections = document.querySelectorAll('section[id]');

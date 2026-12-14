@@ -36,14 +36,14 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
-  <!-- Google Fonts & Font Awesome Icons -->
+  <!-- Google Fonts & Lucide Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 
   <!-- JSON-LD Structured Data Schema -->
   <script type="application/ld+json">
@@ -87,16 +87,16 @@
           <li><a href="#projects" class="nav-link">Projects</a></li>
           <li><a href="blog/" class="nav-link">Blog</a></li>
           <li><a href="#education" class="nav-link">Education</a></li>
-          <li><a href="#contact" class="btn-cta"><i class="fas fa-paper-plane"></i> Contact Me</a></li>
+          <li><a href="#contact" class="btn-cta"><i data-lucide="send"></i> Contact Me</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
         <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Light and Dark Theme" title="Switch Theme">
-          <i class="fas fa-sun"></i>
+          <i data-lucide="sun"></i>
         </button>
-        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
-          <i class="fas fa-bars"></i>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <i data-lucide="menu"></i>
         </button>
       </div>
     </div>
@@ -126,13 +126,13 @@
 
             <div class="hero-actions">
               <a href="#projects" class="btn-cta">
-                <i class="fas fa-layer-group"></i> View Live Apps
+                <i data-lucide="layers"></i> View Live Apps
               </a>
               <a href="#contact" class="btn-secondary">
-                <i class="fas fa-envelope"></i> Let's Talk
+                <i data-lucide="mail"></i> Let's Talk
               </a>
               <a href="https://github.com/Rakesh7714" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-                <i class="fab fa-github"></i> GitHub Profile
+                <i data-lucide="github"></i> GitHub Profile
               </a>
             </div>
 
@@ -182,29 +182,29 @@
         </div>
 
         <div class="glass-card">
-          <p style="font-size: 1.12rem; line-height: 1.8; color: #cbd5e1; margin-bottom: 1.5rem;">
+          <p class="about-lead">
             I specialize in crafting cross-platform mobile and web applications using <strong>Flutter &amp; Dart</strong>. With deep expertise in <strong>MVVM / Clean Architecture</strong>, robust state management (<strong>Riverpod, BLoC, GetX</strong>), and seamless cloud integration (<strong>Firebase, Supabase, REST APIs</strong>), I build resilient products from initial architecture to full Play Store publishing and lifecycle management.
           </p>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
-            <div style="display: flex; gap: 1rem; align-items: flex-start;">
-              <div class="skill-icon-box" style="width: 42px; height: 42px; font-size: 1.1rem;"><i class="fas fa-code-branch"></i></div>
+          <div class="about-pillars">
+            <div class="about-pillar">
+              <div class="skill-icon-box"><i data-lucide="git-branch"></i></div>
               <div>
-                <h4 style="font-size: 1.05rem; margin-bottom: 0.25rem;">Clean Architecture</h4>
-                <p style="font-size: 0.9rem; color: var(--text-dim);">Repository pattern, testability, and decoupled layers.</p>
+                <h4>Clean Architecture</h4>
+                <p>Repository pattern, testability, and decoupled layers.</p>
               </div>
             </div>
-            <div style="display: flex; gap: 1rem; align-items: flex-start;">
-              <div class="skill-icon-box" style="width: 42px; height: 42px; font-size: 1.1rem;"><i class="fas fa-cloud"></i></div>
+            <div class="about-pillar">
+              <div class="skill-icon-box"><i data-lucide="cloud"></i></div>
               <div>
-                <h4 style="font-size: 1.05rem; margin-bottom: 0.25rem;">Full Backend Sync</h4>
-                <p style="font-size: 0.9rem; color: var(--text-dim);">Firebase Auth, Firestore, Supabase, &amp; Django REST.</p>
+                <h4>Full Backend Sync</h4>
+                <p>Firebase Auth, Firestore, Supabase, &amp; Django REST.</p>
               </div>
             </div>
-            <div style="display: flex; gap: 1rem; align-items: flex-start;">
-              <div class="skill-icon-box" style="width: 42px; height: 42px; font-size: 1.1rem;"><i class="fas fa-rocket"></i></div>
+            <div class="about-pillar">
+              <div class="skill-icon-box"><i data-lucide="rocket"></i></div>
               <div>
-                <h4 style="font-size: 1.05rem; margin-bottom: 0.25rem;">Store Deployment</h4>
-                <p style="font-size: 0.9rem; color: var(--text-dim);">App signing, versioning, release tracks, &amp; compliance.</p>
+                <h4>Store Deployment</h4>
+                <p>App signing, versioning, release tracks, &amp; compliance.</p>
               </div>
             </div>
           </div>
@@ -225,29 +225,29 @@
           <!-- Category 1: Mobile & Web -->
           <div class="tech-category-row">
             <div class="tech-category-label">
-              <i class="fas fa-mobile-screen-button"></i>
+              <i data-lucide="smartphone"></i>
               <span>Mobile &amp; Web</span>
             </div>
             <div class="tech-cards-grid">
               <a href="https://flutter.dev" target="_blank" rel="noopener noreferrer" class="tech-item-card">
-                <i class="fas fa-mobile-alt tech-item-icon"></i>
+                <span class="tech-item-icon"><i data-lucide="smartphone"></i></span>
                 <span>Flutter (Mobile &amp; Web)</span>
-                <i class="fas fa-arrow-up-right-from-square tech-item-arrow"></i>
+                <i data-lucide="arrow-up-right" class="tech-item-arrow"></i>
               </a>
               <a href="https://dart.dev" target="_blank" rel="noopener noreferrer" class="tech-item-card">
-                <i class="fas fa-code tech-item-icon"></i>
+                <span class="tech-item-icon"><i data-lucide="code-2"></i></span>
                 <span>Dart</span>
-                <i class="fas fa-arrow-up-right-from-square tech-item-arrow"></i>
+                <i data-lucide="arrow-up-right" class="tech-item-arrow"></i>
               </a>
               <a href="https://www.python.org" target="_blank" rel="noopener noreferrer" class="tech-item-card">
-                <i class="fab fa-python tech-item-icon"></i>
+                <span class="tech-item-icon"><i data-lucide="terminal"></i></span>
                 <span>Python</span>
-                <i class="fas fa-arrow-up-right-from-square tech-item-arrow"></i>
+                <i data-lucide="arrow-up-right" class="tech-item-arrow"></i>
               </a>
               <a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer" class="tech-item-card">
-                <i class="fab fa-html5 tech-item-icon"></i>
+                <span class="tech-item-icon"><i data-lucide="globe"></i></span>
                 <span>HTML5 / CSS3 / JS</span>
-                <i class="fas fa-arrow-up-right-from-square tech-item-arrow"></i>
+                <i data-lucide="arrow-up-right" class="tech-item-arrow"></i>
               </a>
             </div>
           </div>
@@ -255,29 +255,29 @@
           <!-- Category 2: State Management -->
           <div class="tech-category-row">
             <div class="tech-category-label">
-              <i class="fas fa-cubes"></i>
+              <i data-lucide="boxes"></i>
               <span>State Management</span>
             </div>
             <div class="tech-cards-grid">
               <a href="https://riverpod.dev" target="_blank" rel="noopener noreferrer" class="tech-item-card">
-                <i class="fas fa-layer-group tech-item-icon"></i>
+                <span class="tech-item-icon"><i data-lucide="layers"></i></span>
                 <span>Riverpod</span>
-                <i class="fas fa-arrow-up-right-from-square tech-item-arrow"></i>
+                <i data-lucide="arrow-up-right" class="tech-item-arrow"></i>
               </a>
               <a href="https://bloclibrary.dev" target="_blank" rel="noopener noreferrer" class="tech-item-card">
-                <i class="fas fa-diagram-project tech-item-icon"></i>
+                <span class="tech-item-icon"><i data-lucide="workflow"></i></span>
                 <span>BLoC / Cubit</span>
-                <i class="fas fa-arrow-up-right-from-square tech-item-arrow"></i>
+                <i data-lucide="arrow-up-right" class="tech-item-arrow"></i>
               </a>
               <a href="https://pub.dev/packages/get" target="_blank" rel="noopener noreferrer" class="tech-item-card">
-                <i class="fas fa-bolt tech-item-icon"></i>
+                <span class="tech-item-icon"><i data-lucide="zap"></i></span>
                 <span>GetX</span>
-                <i class="fas fa-arrow-up-right-from-square tech-item-arrow"></i>
+                <i data-lucide="arrow-up-right" class="tech-item-arrow"></i>
               </a>
               <a href="https://api.flutter.dev" target="_blank" rel="noopener noreferrer" class="tech-item-card">
-                <i class="fas fa-sync-alt tech-item-icon"></i>
+                <span class="tech-item-icon"><i data-lucide="refresh-cw"></i></span>
                 <span>Provider / ChangeNotifier</span>
-                <i class="fas fa-arrow-up-right-from-square tech-item-arrow"></i>
+                <i data-lucide="arrow-up-right" class="tech-item-arrow"></i>
               </a>
             </div>
           </div>
@@ -285,29 +285,29 @@
           <!-- Category 3: Backend & Cloud -->
           <div class="tech-category-row">
             <div class="tech-category-label">
-              <i class="fas fa-terminal"></i>
+              <i data-lucide="server"></i>
               <span>Backend &amp; Cloud</span>
             </div>
             <div class="tech-cards-grid">
               <a href="https://firebase.google.com" target="_blank" rel="noopener noreferrer" class="tech-item-card">
-                <i class="fas fa-fire tech-item-icon"></i>
+                <span class="tech-item-icon"><i data-lucide="flame"></i></span>
                 <span>Firebase (Auth, Firestore, FCM)</span>
-                <i class="fas fa-arrow-up-right-from-square tech-item-arrow"></i>
+                <i data-lucide="arrow-up-right" class="tech-item-arrow"></i>
               </a>
               <a href="https://supabase.com" target="_blank" rel="noopener noreferrer" class="tech-item-card">
-                <i class="fas fa-database tech-item-icon"></i>
+                <span class="tech-item-icon"><i data-lucide="database"></i></span>
                 <span>Supabase (PostgreSQL)</span>
-                <i class="fas fa-arrow-up-right-from-square tech-item-arrow"></i>
+                <i data-lucide="arrow-up-right" class="tech-item-arrow"></i>
               </a>
               <a href="https://www.django-rest-framework.org" target="_blank" rel="noopener noreferrer" class="tech-item-card">
-                <i class="fas fa-server tech-item-icon"></i>
+                <span class="tech-item-icon"><i data-lucide="server"></i></span>
                 <span>Django &amp; REST Framework</span>
-                <i class="fas fa-arrow-up-right-from-square tech-item-arrow"></i>
+                <i data-lucide="arrow-up-right" class="tech-item-arrow"></i>
               </a>
               <a href="https://swagger.io" target="_blank" rel="noopener noreferrer" class="tech-item-card">
-                <i class="fas fa-plug tech-item-icon"></i>
+                <span class="tech-item-icon"><i data-lucide="plug"></i></span>
                 <span>RESTful APIs &amp; WebSockets</span>
-                <i class="fas fa-arrow-up-right-from-square tech-item-arrow"></i>
+                <i data-lucide="arrow-up-right" class="tech-item-arrow"></i>
               </a>
             </div>
           </div>
@@ -315,29 +315,29 @@
           <!-- Category 4: Tools & Deployment -->
           <div class="tech-category-row">
             <div class="tech-category-label">
-              <i class="fas fa-rocket"></i>
+              <i data-lucide="rocket"></i>
               <span>Tools &amp; Deployment</span>
             </div>
             <div class="tech-cards-grid">
               <a href="https://play.google.com/console" target="_blank" rel="noopener noreferrer" class="tech-item-card">
-                <i class="fab fa-google-play tech-item-icon"></i>
+                <span class="tech-item-icon"><i data-lucide="play"></i></span>
                 <span>Google Play Console</span>
-                <i class="fas fa-arrow-right tech-item-arrow"></i>
+                <i data-lucide="arrow-right" class="tech-item-arrow"></i>
               </a>
               <a href="https://github.com/Rakesh7714" target="_blank" rel="noopener noreferrer" class="tech-item-card">
-                <i class="fab fa-github tech-item-icon"></i>
+                <span class="tech-item-icon"><i data-lucide="github"></i></span>
                 <span>Git &amp; GitHub</span>
-                <i class="fas fa-arrow-right tech-item-arrow"></i>
+                <i data-lucide="arrow-right" class="tech-item-arrow"></i>
               </a>
               <a href="https://developer.android.com/studio" target="_blank" rel="noopener noreferrer" class="tech-item-card">
-                <i class="fab fa-android tech-item-icon"></i>
+                <span class="tech-item-icon"><i data-lucide="laptop"></i></span>
                 <span>Android Studio &amp; VS Code</span>
-                <i class="fas fa-arrow-right tech-item-arrow"></i>
+                <i data-lucide="arrow-right" class="tech-item-arrow"></i>
               </a>
               <a href="https://www.figma.com" target="_blank" rel="noopener noreferrer" class="tech-item-card">
-                <i class="fab fa-figma tech-item-icon"></i>
+                <span class="tech-item-icon"><i data-lucide="pen-tool"></i></span>
                 <span>Figma &amp; Postman</span>
-                <i class="fas fa-arrow-right tech-item-arrow"></i>
+                <i data-lucide="arrow-right" class="tech-item-arrow"></i>
               </a>
             </div>
           </div>
@@ -345,19 +345,19 @@
           <!-- Category 5: Architecture & Craft -->
           <div class="tech-category-row">
             <div class="tech-category-label">
-              <i class="fas fa-sitemap"></i>
+              <i data-lucide="git-fork"></i>
               <span>Architecture &amp; Craft</span>
             </div>
             <div class="tech-cards-grid">
               <a href="blog/flutter-clean-architecture-riverpod.html" class="tech-item-card">
-                <i class="fas fa-cubes-stacked tech-item-icon"></i>
+                <span class="tech-item-icon"><i data-lucide="blocks"></i></span>
                 <span>Clean Architecture &amp; MVVM</span>
-                <i class="fas fa-arrow-right tech-item-arrow"></i>
+                <i data-lucide="arrow-right" class="tech-item-arrow"></i>
               </a>
               <a href="blog/google-play-store-publishing-checklist.html" class="tech-item-card">
-                <i class="fas fa-shield-halved tech-item-icon"></i>
+                <span class="tech-item-icon"><i data-lucide="shield-check"></i></span>
                 <span>App Signing &amp; Store Releases</span>
-                <i class="fas fa-arrow-right tech-item-arrow"></i>
+                <i data-lucide="arrow-right" class="tech-item-arrow"></i>
               </a>
             </div>
           </div>
@@ -448,7 +448,7 @@
               <div class="project-title-row">
                 <h3 class="project-title">NECX – Nepal Engineering Council Prep</h3>
                 <span class="project-meta-dot">•</span>
-                <span class="project-status-text"><i class="fab fa-google-play"></i> Live on Play Store</span>
+                <span class="project-status-text"><i data-lucide="play"></i> Live on Play Store</span>
               </div>
               <p class="project-desc">
                 Designed, developed, and independently published a comprehensive educational Flutter application for engineering students preparing for the Nepal Engineering Council license exam with quizzes, study notes, past questions, and study reminders.
@@ -463,10 +463,10 @@
               </div>
               <div class="project-actions">
                 <a href="https://play.google.com/store/apps/details?id=app.rakesh.NecX&hl=en" target="_blank" rel="noopener noreferrer" class="project-link-cta">
-                  <span>View on Play Store</span> <i class="fas fa-arrow-right"></i>
+                  <span>View on Play Store</span> <i data-lucide="arrow-right"></i>
                 </a>
                 <a href="https://github.com/Rakesh7714" target="_blank" rel="noopener noreferrer" class="project-link-subtle">
-                  <span>GitHub</span> <i class="fas fa-arrow-up-right-from-square"></i>
+                  <span>GitHub</span> <i data-lucide="arrow-up-right"></i>
                 </a>
               </div>
             </div>
@@ -481,7 +481,7 @@
               <div class="project-title-row">
                 <h3 class="project-title">Sargam FM – Live Radio Streaming</h3>
                 <span class="project-meta-dot">•</span>
-                <span class="project-status-text"><i class="fab fa-google-play"></i> Live on Play Store</span>
+                <span class="project-status-text"><i data-lucide="play"></i> Live on Play Store</span>
               </div>
               <p class="project-desc">
                 Developed and delivered a production Flutter-based live radio streaming app for a client radio station from specification to launch with background audio playback, lock-screen media controls, and responsive branding.
@@ -494,10 +494,10 @@
               </div>
               <div class="project-actions">
                 <a href="https://play.google.com/store/apps/details?id=com.radio.sargamfm&hl=en" target="_blank" rel="noopener noreferrer" class="project-link-cta">
-                  <span>View on Play Store</span> <i class="fas fa-arrow-right"></i>
+                  <span>View on Play Store</span> <i data-lucide="arrow-right"></i>
                 </a>
                 <a href="blog/flutter-audio-streaming-sargam-fm.html" class="project-link-subtle">
-                  <span>Case Study</span> <i class="fas fa-arrow-right"></i>
+                  <span>Case Study</span> <i data-lucide="arrow-right"></i>
                 </a>
               </div>
             </div>
@@ -512,7 +512,7 @@
               <div class="project-title-row">
                 <h3 class="project-title">Bainabatta – Live E-Commerce App</h3>
                 <span class="project-meta-dot">•</span>
-                <span class="project-status-text"><i class="fab fa-google-play"></i> Live on Play Store</span>
+                <span class="project-status-text"><i data-lucide="play"></i> Live on Play Store</span>
               </div>
               <p class="project-desc">
                 Contributed to a live commercial e-commerce application actively used by real customers on Google Play Store, redesigning key UI flows, integrating REST APIs, and resolving production stability issues.
@@ -525,10 +525,10 @@
               </div>
               <div class="project-actions">
                 <a href="https://play.google.com/store/apps/details?id=com.bainabatta.app&hl=en" target="_blank" rel="noopener noreferrer" class="project-link-cta">
-                  <span>View on Play Store</span> <i class="fas fa-arrow-right"></i>
+                  <span>View on Play Store</span> <i data-lucide="arrow-right"></i>
                 </a>
                 <a href="https://github.com/Rakesh7714" target="_blank" rel="noopener noreferrer" class="project-link-subtle">
-                  <span>GitHub</span> <i class="fas fa-arrow-up-right-from-square"></i>
+                  <span>GitHub</span> <i data-lucide="arrow-up-right"></i>
                 </a>
               </div>
             </div>
@@ -543,7 +543,7 @@
               <div class="project-title-row">
                 <h3 class="project-title">MediReminder – Medicine Reminder App</h3>
                 <span class="project-meta-dot">•</span>
-                <span class="project-status-text"><i class="fab fa-google-play"></i> Live on Play Store</span>
+                <span class="project-status-text"><i data-lucide="play"></i> Live on Play Store</span>
               </div>
               <p class="project-desc">
                 Smart medication scheduling and health reminder Flutter app helping patients track daily prescriptions, dosage timings, refill alerts, and intake history with reliable local notifications.
@@ -556,10 +556,10 @@
               </div>
               <div class="project-actions">
                 <a href="https://play.google.com/store/apps/details?id=com.rakesh.medireminder&hl=en" target="_blank" rel="noopener noreferrer" class="project-link-cta">
-                  <span>View on Play Store</span> <i class="fas fa-arrow-right"></i>
+                  <span>View on Play Store</span> <i data-lucide="arrow-right"></i>
                 </a>
                 <a href="https://github.com/Rakesh7714" target="_blank" rel="noopener noreferrer" class="project-link-subtle">
-                  <span>GitHub</span> <i class="fas fa-arrow-up-right-from-square"></i>
+                  <span>GitHub</span> <i data-lucide="arrow-up-right"></i>
                 </a>
               </div>
             </div>
@@ -574,7 +574,7 @@
               <div class="project-title-row">
                 <h3 class="project-title">Mero Pasal – Shop Inventory System</h3>
                 <span class="project-meta-dot">•</span>
-                <span class="project-status-text"><i class="fab fa-google-play"></i> Live on Play Store</span>
+                <span class="project-status-text"><i data-lucide="play"></i> Live on Play Store</span>
               </div>
               <p class="project-desc">
                 Complete shop inventory, sales, stock tracking, and billing management application built for retail shopkeepers in Nepal to manage daily khata, product stock levels, and profit reports.
@@ -587,10 +587,10 @@
               </div>
               <div class="project-actions">
                 <a href="https://play.google.com/store/apps/details?id=com.rakesh.meropasal&hl=en" target="_blank" rel="noopener noreferrer" class="project-link-cta">
-                  <span>View on Play Store</span> <i class="fas fa-arrow-right"></i>
+                  <span>View on Play Store</span> <i data-lucide="arrow-right"></i>
                 </a>
                 <a href="https://github.com/Rakesh7714" target="_blank" rel="noopener noreferrer" class="project-link-subtle">
-                  <span>GitHub</span> <i class="fas fa-arrow-up-right-from-square"></i>
+                  <span>GitHub</span> <i data-lucide="arrow-up-right"></i>
                 </a>
               </div>
             </div>
@@ -605,7 +605,7 @@
               <div class="project-title-row">
                 <h3 class="project-title">Paisa Aayo – Payment Speaker Nepal</h3>
                 <span class="project-meta-dot">•</span>
-                <span class="project-status-text"><i class="fab fa-google-play"></i> Live on Play Store</span>
+                <span class="project-status-text"><i data-lucide="play"></i> Live on Play Store</span>
               </div>
               <p class="project-desc">
                 Digital payment voice alert soundbox app built for Nepali merchants. Instantly reads incoming eSewa, Khalti, Fonepay, and bank QR payment notifications aloud in clear Nepali and English voice.
@@ -618,10 +618,10 @@
               </div>
               <div class="project-actions">
                 <a href="https://play.google.com/store/apps/details?id=com.rakesh.paisa_aayo" target="_blank" rel="noopener noreferrer" class="project-link-cta">
-                  <span>View on Play Store</span> <i class="fas fa-arrow-right"></i>
+                  <span>View on Play Store</span> <i data-lucide="arrow-right"></i>
                 </a>
                 <a href="https://github.com/Rakesh7714" target="_blank" rel="noopener noreferrer" class="project-link-subtle">
-                  <span>GitHub</span> <i class="fas fa-arrow-up-right-from-square"></i>
+                  <span>GitHub</span> <i data-lucide="arrow-up-right"></i>
                 </a>
               </div>
             </div>
@@ -648,7 +648,7 @@
               </div>
               <div class="project-actions">
                 <a href="https://github.com/Rakesh7714" target="_blank" rel="noopener noreferrer" class="project-link-subtle">
-                  <span>View Repository</span> <i class="fas fa-arrow-right"></i>
+                  <span>View Repository</span> <i data-lucide="arrow-right"></i>
                 </a>
               </div>
             </div>
@@ -676,10 +676,10 @@
               </div>
               <div class="project-actions">
                 <a href="blog/flutter-ai-integration-guide.html" class="project-link-cta" style="color: var(--primary-glow);">
-                  <span>Read Architecture</span> <i class="fas fa-arrow-right"></i>
+                  <span>Read Architecture</span> <i data-lucide="arrow-right"></i>
                 </a>
                 <a href="https://github.com/Rakesh7714" target="_blank" rel="noopener noreferrer" class="project-link-subtle">
-                  <span>GitHub</span> <i class="fas fa-arrow-up-right-from-square"></i>
+                  <span>GitHub</span> <i data-lucide="arrow-up-right"></i>
                 </a>
               </div>
             </div>
@@ -707,7 +707,7 @@
               </div>
               <div class="project-actions">
                 <a href="https://github.com/Rakesh7714/CovidTracker-App" target="_blank" rel="noopener noreferrer" class="project-link-subtle">
-                  <span>View on GitHub</span> <i class="fas fa-arrow-right"></i>
+                  <span>View on GitHub</span> <i data-lucide="arrow-right"></i>
                 </a>
               </div>
             </div>
@@ -729,52 +729,52 @@
           <!-- Article 1 -->
           <article class="glass-card article-card">
             <div class="article-meta">
-              <span><i class="fas fa-calendar-alt"></i> Dec 2026</span>
-              <span><i class="fas fa-clock"></i> 8 min read</span>
+              <span><i data-lucide="calendar"></i> Dec 2026</span>
+              <span><i data-lucide="clock"></i> 8 min read</span>
             </div>
             <h3 class="article-title">Building Production-Ready Flutter Apps with Clean Architecture &amp; Riverpod</h3>
             <p class="article-excerpt">
               Discover how isolating domain entities, data repositories, and UI presentation layers with Riverpod state management creates resilient, testable, and maintainable Flutter codebases.
             </p>
             <a href="blog/flutter-clean-architecture-riverpod.html" class="article-read-more">
-              Read Complete Article <i class="fas fa-arrow-right"></i>
+              Read Complete Article <i data-lucide="arrow-right"></i>
             </a>
           </article>
 
           <!-- Article 2 -->
           <article class="glass-card article-card">
             <div class="article-meta">
-              <span><i class="fas fa-calendar-alt"></i> Dec 2026</span>
-              <span><i class="fas fa-clock"></i> 7 min read</span>
+              <span><i data-lucide="calendar"></i> Dec 2026</span>
+              <span><i data-lucide="clock"></i> 7 min read</span>
             </div>
             <h3 class="article-title">Real-Time Audio Streaming in Flutter: Architecture &amp; Best Practices</h3>
             <p class="article-excerpt">
               A comprehensive technical case study based on the development of the Sargam FM app, covering lock-screen playback controllers, audio caching, and handling intermittent network connections.
             </p>
             <a href="blog/flutter-audio-streaming-sargam-fm.html" class="article-read-more">
-              Read Complete Article <i class="fas fa-arrow-right"></i>
+              Read Complete Article <i data-lucide="arrow-right"></i>
             </a>
           </article>
 
           <!-- Article 3 -->
           <article class="glass-card article-card">
             <div class="article-meta">
-              <span><i class="fas fa-calendar-alt"></i> Dec 2026</span>
-              <span><i class="fas fa-clock"></i> 8 min read</span>
+              <span><i data-lucide="calendar"></i> Dec 2026</span>
+              <span><i data-lucide="clock"></i> 8 min read</span>
             </div>
             <h3 class="article-title">Integrating AI &amp; LLM Streaming into Flutter Applications</h3>
             <p class="article-excerpt">
               Examining practical methodologies for integrating Server-Sent Events (SSE) token streaming, markdown rendering, and secure backend API proxying into Flutter mobile apps.
             </p>
             <a href="blog/flutter-ai-integration-guide.html" class="article-read-more">
-              Read Complete Article <i class="fas fa-arrow-right"></i>
+              Read Complete Article <i data-lucide="arrow-right"></i>
             </a>
           </article>
         </div>
 
         <div style="text-align: center; margin-top: 2.5rem;">
           <a href="blog/" class="btn-cta">
-            <i class="fas fa-book-open"></i> Explore More Articles <i class="fas fa-arrow-right"></i>
+            <i data-lucide="book-open"></i> Explore More Articles <i data-lucide="arrow-right"></i>
           </a>
         </div>
       </div>
@@ -789,49 +789,49 @@
           <p class="section-subtitle">Foundations in Computer Science and communication</p>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+        <div class="education-grid">
           <div class="glass-card">
             <div class="skill-card-header">
-              <div class="skill-icon-box"><i class="fas fa-graduation-cap"></i></div>
+              <div class="skill-icon-box"><i data-lucide="graduation-cap"></i></div>
               <h3>Degrees &amp; Certifications</h3>
             </div>
-            <div style="margin-top: 1rem;">
-              <div style="margin-bottom: 1.5rem;">
-                <h4 style="font-size: 1.1rem; color: #fff;">Bachelor of Technology in Computer Science Engineering</h4>
-                <p style="color: var(--primary-glow); font-weight: 500;">Bhagwant University (India)</p>
-                <p style="font-size: 0.85rem; color: var(--text-dim); font-family: var(--font-mono);">2019 – 2023</p>
+            <div>
+              <div class="edu-item">
+                <h4 class="edu-title">Bachelor of Technology in Computer Science Engineering</h4>
+                <p class="edu-org">Bhagwant University (India)</p>
+                <p class="edu-date">2019 – 2023</p>
               </div>
-              <div>
-                <h4 style="font-size: 1.1rem; color: #fff;">+2 Science</h4>
-                <p style="color: var(--primary-glow); font-weight: 500;">Patan Nist</p>
-                <p style="font-size: 0.85rem; color: var(--text-dim); font-family: var(--font-mono);">Graduated 2019</p>
+              <div class="edu-item">
+                <h4 class="edu-title">+2 Science</h4>
+                <p class="edu-org">Patan Nist</p>
+                <p class="edu-date">Graduated 2019</p>
               </div>
             </div>
           </div>
 
           <div class="glass-card">
             <div class="skill-card-header">
-              <div class="skill-icon-box"><i class="fas fa-language"></i></div>
+              <div class="skill-icon-box"><i data-lucide="languages"></i></div>
               <h3>Languages &amp; Fluency</h3>
             </div>
-            <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem;">
+            <div class="lang-list">
               <div>
-                <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
-                  <strong style="color: #fff;">Nepali</strong>
-                  <span style="color: var(--primary-glow); font-size: 0.85rem;">Native</span>
+                <div class="lang-header">
+                  <strong class="lang-name">Nepali</strong>
+                  <span class="lang-level">Native</span>
                 </div>
-                <div style="width: 100%; height: 8px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden;">
-                  <div style="width: 100%; height: 100%; background: var(--gradient-hero);"></div>
+                <div class="lang-track">
+                  <div class="lang-fill" style="width: 100%;"></div>
                 </div>
               </div>
 
               <div>
-                <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
-                  <strong style="color: #fff;">English</strong>
-                  <span style="color: var(--primary-glow); font-size: 0.85rem;">Fluent Professional</span>
+                <div class="lang-header">
+                  <strong class="lang-name">English</strong>
+                  <span class="lang-level">Fluent Professional</span>
                 </div>
-                <div style="width: 100%; height: 8px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden;">
-                  <div style="width: 90%; height: 100%; background: var(--gradient-hero);"></div>
+                <div class="lang-track">
+                  <div class="lang-fill" style="width: 90%;"></div>
                 </div>
               </div>
             </div>
@@ -857,7 +857,7 @@
             </p>
 
             <div class="contact-item">
-              <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+              <div class="contact-icon"><i data-lucide="mail"></i></div>
               <div class="contact-details">
                 <h4>Email</h4>
                 <a href="mailto:rakeshgirirg224@gmail.com">rakeshgirirg224@gmail.com</a>
@@ -865,7 +865,7 @@
             </div>
 
             <div class="contact-item">
-              <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+              <div class="contact-icon"><i data-lucide="phone"></i></div>
               <div class="contact-details">
                 <h4>Phone / WhatsApp</h4>
                 <a href="tel:+9779804714110">+977 9804714110</a>
@@ -873,7 +873,7 @@
             </div>
 
             <div class="contact-item">
-              <div class="contact-icon"><i class="fas fa-globe"></i></div>
+              <div class="contact-icon"><i data-lucide="globe"></i></div>
               <div class="contact-details">
                 <h4>Website</h4>
                 <a href="https://www.girirakesh.com.np" target="_blank" rel="noopener noreferrer">girirakesh.com.np</a>
@@ -882,16 +882,16 @@
 
             <div class="social-links">
               <a href="https://github.com/Rakesh7714" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
-                <i class="fab fa-github"></i>
+                <i data-lucide="github"></i>
               </a>
               <a href="https://www.linkedin.com/in/rakesh-giri-1777ab209/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
-                <i class="fab fa-linkedin-in"></i>
+                <i data-lucide="linkedin"></i>
               </a>
               <a href="https://www.facebook.com/rakesh7714/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook">
-                <i class="fab fa-facebook-f"></i>
+                <i data-lucide="facebook"></i>
               </a>
               <a href="https://www.instagram.com/_rakesh_2ll/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
-                <i class="fab fa-instagram"></i>
+                <i data-lucide="instagram"></i>
               </a>
             </div>
           </div>
@@ -914,7 +914,7 @@
               </div>
 
               <button type="submit" class="btn-cta" style="width: 100%; justify-content: center; padding: 0.9rem;">
-                <i class="fas fa-paper-plane"></i> Send Direct Message
+                <i data-lucide="send"></i> Send Direct Message
               </button>
             </form>
           </div>
@@ -954,6 +954,6 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
