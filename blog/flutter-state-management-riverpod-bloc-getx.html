@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Riverpod vs BLoC vs GetX: Choosing Flutter State Management | Rakesh Giri</title>
+  <meta name="description" content="Practical comparison of Riverpod, BLoC, and GetX in Flutter: boilerplate, compile-time safety, testability, and which one fits your next mobile app.">
+  <meta name="author" content="Rakesh Giri">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.girirakesh.com.np/blog/flutter-state-management-riverpod-bloc-getx.html">
+
+  <meta name="google-adsense-account" content="ca-pub-6412025947774744">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6412025947774744" crossorigin="anonymous"></script>
+
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">
+        <span class="logo-badge">&lt;RG /&gt;</span>
+        <span>Rakesh Giri</span>
+      </a>
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html#about" class="nav-link">About</a></li>
+          <li><a href="../index.html#skills" class="nav-link">Skills</a></li>
+          <li><a href="../index.html#projects" class="nav-link">Projects</a></li>
+          <li><a href="index.html" class="nav-link active">Blog</a></li>
+          <li><a href="../index.html#contact" class="btn-cta"><i class="fas fa-paper-plane"></i> Contact Me</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a>
+        <span>/</span>
+        <a href="index.html">Blog</a>
+        <span>/</span>
+        <span>Riverpod vs BLoC vs GetX</span>
+      </div>
+      <h1 class="article-header-title">Riverpod vs BLoC vs GetX: Choosing Flutter State Management</h1>
+      <div class="article-header-meta">
+        <span><i class="fas fa-user"></i> Rakesh Giri</span>
+        <span><i class="fas fa-calendar-alt"></i> December 14, 2026</span>
+        <span><i class="fas fa-clock"></i> 7 min read</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="article-layout">
+    <article class="article-prose glass-card">
+      <p>
+        Every Flutter developer eventually faces the same debate: should you build your next app with <strong>Riverpod</strong>, <strong>BLoC</strong>, or <strong>GetX</strong>? Having shipped production applications using all three across solo products and client teams, the honest answer depends on team size, project lifespan, and strictness requirements.
+      </p>
+
+      <h2>1. Riverpod — Best All-Rounder for Modern Flutter</h2>
+      <p>
+        Riverpod is my default choice for new solo and mid-sized production apps. It combines dependency injection and reactive caching in one compile-time safe package.
+      </p>
+      <ul>
+        <li><strong>Pros:</strong> Zero <code>BuildContext</code> needed for reading providers, built-in <code>AsyncValue</code> loading/error states, automatic disposal with <code>.autoDispose</code>, and effortless test overrides.</li>
+        <li><strong>Cons:</strong> Slight learning curve around <code>ref.watch</code> vs <code>ref.read</code> vs <code>ref.listen</code>.</li>
+      </ul>
+
+      <h2>2. BLoC / Cubit — Best for Large Enterprise Teams</h2>
+      <p>
+        BLoC enforces strict unidirectional data flow: UI dispatches <em>Events</em>, and the BLoC emits immutable <em>States</em>. When 5+ developers work on the same codebase, BLoC's predictability prevents accidental state mutations.
+      </p>
+      <ul>
+        <li><strong>Pros:</strong> Crystal-clear event-to-state auditing, awesome <code>bloc_test</code> package, and strong conventions across teams.</li>
+        <li><strong>Cons:</strong> More boilerplate files (even when using <code>Cubit</code> for simpler screens).</li>
+      </ul>
+
+      <h2>3. GetX — Fastest for Prototypes, Risky at Scale</h2>
+      <p>
+        GetX bundles state management, routing, and dependency injection into a single lightweight syntax. It feels fast for small MVPs, but global static controllers (<code>Get.find()</code>) can make large codebases harder to test and debug if lifecycle rules aren't strictly enforced.
+      </p>
+
+      <div class="callout-box">
+        <strong>My Recommendation:</strong>
+        Choose <strong>Riverpod</strong> for most new Flutter apps, <strong>BLoC</strong> when joining an enterprise team that already standardizes on event-driven architecture, and reserve <strong>GetX</strong> only for quick throwaway prototypes or maintaining legacy apps.
+      </div>
+    </article>
+
+    <div class="author-box">
+      <img src="../assets/assets/me.png" alt="Rakesh Giri">
+      <div>
+        <h3 style="margin-bottom: 0.25rem;">Written by Rakesh Giri</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          Flutter Developer experienced in Riverpod, BLoC, GetX, Clean Architecture, and scalable mobile engineering.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="logo">
+        <span class="logo-badge">&lt;RG /&gt;</span>
+        <span>Rakesh Giri</span>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="index.html">Blog</a>
+        <a href="../privacy-policy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+      <p class="footer-text">&copy; 2026 Rakesh Giri. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

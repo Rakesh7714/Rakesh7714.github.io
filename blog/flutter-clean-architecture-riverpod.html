@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Building Production-Ready Flutter Apps with Clean Architecture &amp; Riverpod | Rakesh Giri</title>
+  <meta name="description" content="Learn how to structure scalable Flutter applications using Clean Architecture (Domain, Data, Presentation) and Riverpod AsyncNotifier with real Dart code examples.">
+  <meta name="author" content="Rakesh Giri">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.girirakesh.com.np/blog/flutter-clean-architecture-riverpod.html">
+
+  <meta name="google-adsense-account" content="ca-pub-6412025947774744">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6412025947774744" crossorigin="anonymous"></script>
+
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">
+        <span class="logo-badge">&lt;RG /&gt;</span>
+        <span>Rakesh Giri</span>
+      </a>
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html#about" class="nav-link">About</a></li>
+          <li><a href="../index.html#skills" class="nav-link">Skills</a></li>
+          <li><a href="../index.html#projects" class="nav-link">Projects</a></li>
+          <li><a href="index.html" class="nav-link active">Blog</a></li>
+          <li><a href="../index.html#contact" class="btn-cta"><i class="fas fa-paper-plane"></i> Contact Me</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a>
+        <span>/</span>
+        <a href="index.html">Blog</a>
+        <span>/</span>
+        <span>Clean Architecture &amp; Riverpod</span>
+      </div>
+      <h1 class="article-header-title">Building Production-Ready Flutter Apps with Clean Architecture &amp; Riverpod</h1>
+      <div class="article-header-meta">
+        <span><i class="fas fa-user"></i> Rakesh Giri</span>
+        <span><i class="fas fa-calendar-alt"></i> December 14, 2026</span>
+        <span><i class="fas fa-clock"></i> 8 min read</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="article-layout">
+    <article class="article-prose glass-card">
+      <p>
+        When a Flutter application grows beyond five or six screens, mixing API calls, JSON parsing, local caching, and widget state inside a single <code>StatefulWidget</code> quickly leads to brittle code. Changing a backend field or adding offline caching can break multiple UI screens at once.
+      </p>
+      <p>
+        In production apps like <strong>NECX</strong> and client marketplace projects, combining <strong>Clean Architecture</strong> with <strong>Riverpod</strong> creates clear boundaries between business logic, network/database code, and UI rendering. This guide walks through a practical, feature-first folder structure and real Dart patterns you can adopt immediately.
+      </p>
+
+      <h2>1. Why Feature-First Clean Architecture Works Best</h2>
+      <p>
+        Instead of grouping all screens together and all models together across the entire app, organize each feature (such as <code>auth</code>, <code>quizzes</code>, or <code>orders</code>) into three isolated layers:
+      </p>
+      <ul>
+        <li><strong>Domain Layer:</strong> Pure Dart entities and abstract repository contracts. It has zero imports from Flutter UI, Firebase, or HTTP packages.</li>
+        <li><strong>Data Layer:</strong> Concrete repository implementations, DTO models (<code>fromJson</code> / <code>toJson</code>), and remote/local data sources.</li>
+        <li><strong>Presentation Layer:</strong> Riverpod providers, controllers (<code>AsyncNotifier</code>), and Flutter widgets that only react to state.</li>
+      </ul>
+
+      <pre><code>lib/
+  features/
+    quiz/
+      domain/
+        entities/quiz_question.dart
+        repositories/quiz_repository.dart
+      data/
+        models/quiz_question_dto.dart
+        datasources/quiz_remote_datasource.dart
+        repositories/quiz_repository_impl.dart
+      presentation/
+        providers/quiz_providers.dart
+        screens/quiz_screen.dart</code></pre>
+
+      <h2>2. Defining the Domain Contract</h2>
+      <p>
+        Your domain repository defines <em>what</em> the app needs, without caring <em>how</em> the data is fetched (Firestore, Supabase, or a Django REST endpoint).
+      </p>
+
+      <pre><code>class QuizQuestion {
+  final String id;
+  final String prompt;
+  final List&lt;String&gt; options;
+  final int correctIndex;
+
+  const QuizQuestion({
+    required this.id,
+    required this.prompt,
+    required this.options,
+    required this.correctIndex,
+  });
+}
+
+abstract class QuizRepository {
+  Future&lt;List&lt;QuizQuestion&gt;&gt; fetchQuestionsByTopic(String topicId);
+}</code></pre>
+
+      <h2>3. Implementing the Data Layer Safely</h2>
+      <p>
+        In the data layer, map raw JSON responses into domain entities and convert low-level network exceptions into predictable application failures. That way, your UI never crashes because of an unexpected null key or socket timeout.
+      </p>
+
+      <pre><code>class QuizRepositoryImpl implements QuizRepository {
+  final QuizRemoteDataSource remoteDataSource;
+
+  QuizRepositoryImpl(this.remoteDataSource);
+
+  @override
+  Future&lt;List&lt;QuizQuestion&gt;&gt; fetchQuestionsByTopic(String topicId) async {
+    final dtos = await remoteDataSource.getQuestions(topicId);
+    return dtos.map((dto) =&gt; dto.toEntity()).toList();
+  }
+}</code></pre>
+
+      <h2>4. Wiring Dependencies &amp; State with Riverpod</h2>
+      <p>
+        Unlike legacy <code>Provider</code>, Riverpod does not depend on <code>BuildContext</code> for dependency lookup. Providers are compile-time safe, easily overridden in unit tests, and support automatic disposal when a screen is popped.
+      </p>
+
+      <pre><code>final quizRepositoryProvider = Provider&lt;QuizRepository&gt;((ref) {
+  final remote = ref.watch(quizRemoteDataSourceProvider);
+  return QuizRepositoryImpl(remote);
+});
+
+final quizQuestionsProvider =
+    FutureProvider.autoDispose.family&lt;List&lt;QuizQuestion&gt;, String&gt;((ref, topicId) {
+  final repository = ref.watch(quizRepositoryProvider);
+  return repository.fetchQuestionsByTopic(topicId);
+});</code></pre>
+
+      <p>
+        Inside your widget, <code>AsyncValue.when()</code> forces you to handle loading, error, and data states explicitly—preventing unhandled exceptions in production.
+      </p>
+
+      <pre><code>class QuizScreen extends ConsumerWidget {
+  final String topicId;
+  const QuizScreen({super.key, required this.topicId});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final questionsAsync = ref.watch(quizQuestionsProvider(topicId));
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Practice Quiz')),
+      body: questionsAsync.when(
+        loading: () =&gt; const Center(child: CircularProgressIndicator()),
+        error: (err, _) =&gt; Center(child: Text('Could not load questions: $err')),
+        data: (questions) =&gt; ListView.builder(
+          itemCount: questions.length,
+          itemBuilder: (context, index) =&gt; ListTile(
+            title: Text(questions[index].prompt),
+          ),
+        ),
+      ),
+    );
+  }
+}</code></pre>
+
+      <div class="callout-box">
+        <strong>Production Tip from NECX:</strong>
+        Using <code>.autoDispose</code> on screen-level providers frees memory automatically when users navigate away from large quiz lists, while keeping shared authentication and user-profile providers alive globally.
+      </div>
+
+      <h2>5. Unit Testing Without Touching UI</h2>
+      <p>
+        Because your repository interface lives in pure Dart, you can override <code>quizRepositoryProvider</code> in tests using <code>ProviderContainer</code> and verify loading/error/data behavior in milliseconds without launching an emulator.
+      </p>
+
+      <h2>Conclusion</h2>
+      <p>
+        Clean Architecture does not mean writing unnecessary boilerplate for tiny widgets. Keep it pragmatic: separate domain contracts from external APIs, use Riverpod for predictable state transitions, and your Flutter codebase will stay fast to ship and easy to maintain as your user base scales.
+      </p>
+    </article>
+
+    <div class="author-box">
+      <img src="../assets/assets/me.png" alt="Rakesh Giri">
+      <div>
+        <h3 style="margin-bottom: 0.25rem;">Written by Rakesh Giri</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          Flutter Developer with 2+ years of experience shipping live mobile apps on Google Play Store including NECX, Sargam FM, and Bainabatta.
+        </p>
+      </div>
+    </div>
+
+    <div style="margin-top: 3rem;">
+      <h3>Related Articles</h3>
+      <div class="related-grid">
+        <a href="flutter-state-management-riverpod-bloc-getx.html" class="glass-card" style="padding: 1.35rem;">
+          <h4 style="margin-bottom: 0.4rem;">Riverpod vs BLoC vs GetX</h4>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">How to choose the right state management library for your team.</p>
+        </a>
+        <a href="firebase-vs-supabase-vs-django-rest.html" class="glass-card" style="padding: 1.35rem;">
+          <h4 style="margin-bottom: 0.4rem;">Firebase vs Supabase vs Django REST</h4>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">Selecting the best backend stack for Flutter apps.</p>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="logo">
+        <span class="logo-badge">&lt;RG /&gt;</span>
+        <span>Rakesh Giri</span>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="index.html">Blog</a>
+        <a href="../privacy-policy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+      <p class="footer-text">&copy; 2026 Rakesh Giri. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

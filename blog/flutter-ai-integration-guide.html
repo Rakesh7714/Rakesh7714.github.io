@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Integrating AI &amp; LLM Streaming into Flutter Applications | Rakesh Giri</title>
+  <meta name="description" content="Practical guide to integrating AI chat, Server-Sent Events (SSE) token streaming, markdown rendering, and secure API proxies in Flutter mobile apps.">
+  <meta name="author" content="Rakesh Giri">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.girirakesh.com.np/blog/flutter-ai-integration-guide.html">
+
+  <meta name="google-adsense-account" content="ca-pub-6412025947774744">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6412025947774744" crossorigin="anonymous"></script>
+
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">
+        <span class="logo-badge">&lt;RG /&gt;</span>
+        <span>Rakesh Giri</span>
+      </a>
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html#about" class="nav-link">About</a></li>
+          <li><a href="../index.html#skills" class="nav-link">Skills</a></li>
+          <li><a href="../index.html#projects" class="nav-link">Projects</a></li>
+          <li><a href="index.html" class="nav-link active">Blog</a></li>
+          <li><a href="../index.html#contact" class="btn-cta"><i class="fas fa-paper-plane"></i> Contact Me</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a>
+        <span>/</span>
+        <a href="index.html">Blog</a>
+        <span>/</span>
+        <span>Flutter &amp; AI Integration</span>
+      </div>
+      <h1 class="article-header-title">Integrating AI &amp; LLM Streaming into Flutter Applications</h1>
+      <div class="article-header-meta">
+        <span><i class="fas fa-user"></i> Rakesh Giri</span>
+        <span><i class="fas fa-calendar-alt"></i> December 14, 2026</span>
+        <span><i class="fas fa-clock"></i> 8 min read</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="article-layout">
+    <article class="article-prose glass-card">
+      <p>
+        Modern users expect intelligent features inside mobile applications—whether it is an AI study assistant in an exam preparation app, smart search in an e-commerce store, or a conversational interface powered by Large Language Models (LLMs). Flutter's reactive widget tree and native Dart <code>Stream</code> support make it an ideal framework for building smooth AI experiences.
+      </p>
+
+      <h2>1. Never Hardcode API Keys Inside Flutter</h2>
+      <p>
+        One of the most common mistakes in mobile AI apps is placing an OpenAI or Gemini API key directly inside Dart code. Compiled APKs and IPAs can be decompiled in minutes, exposing your billing quota to abuse.
+      </p>
+      <p>
+        Instead, route all AI requests through a lightweight backend proxy (using <strong>Django REST Framework</strong>, <strong>Firebase Cloud Functions</strong>, or <strong>Supabase Edge Functions</strong>) that validates user authentication (Firebase Auth JWT) and enforces rate limits before calling the AI provider.
+      </p>
+
+      <h2>2. Streaming Tokens with Server-Sent Events (SSE)</h2>
+      <p>
+        Waiting 8–12 seconds for a full AI response makes an app feel frozen. By streaming tokens as they arrive using <code>http.Client</code> or <code>dio</code> with <code>ResponseType.stream</code>, your Flutter UI renders words in real time.
+      </p>
+
+      <pre><code>Stream&lt;String&gt; streamAiResponse(String prompt, String token) async* {
+  final client = http.Client();
+  final request = http.Request(
+    'POST',
+    Uri.parse('https://api.example.com/v1/chat/stream'),
+  );
+  request.headers.addAll({
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer $token',
+  });
+  request.body = jsonEncode({'prompt': prompt});
+
+  final response = await client.send(request);
+  await for (final chunk in response.stream.transform(utf8.decoder)) {
+    yield chunk;
+  }
+  client.close();
+}</code></pre>
+
+      <h2>3. Rendering Markdown &amp; Code Blocks Smoothly</h2>
+      <p>
+        LLM responses heavily use headings, bullet lists, and fenced code blocks. Pair your message bubble with <code>flutter_markdown</code> so explanations and code snippets render cleanly, and throttle UI scroll-to-bottom updates so <code>ListView</code> does not stutter during fast token bursts.
+      </p>
+
+      <h2>4. On-Device AI vs Cloud LLMs</h2>
+      <ul>
+        <li><strong>Cloud LLMs (Gemini / OpenAI):</strong> Best for reasoning, summarizing study notes, generating quizzes, and open-ended conversation.</li>
+        <li><strong>On-Device ML (ML Kit / TensorFlow Lite):</strong> Best for offline OCR text scanning, barcode recognition, and face detection with zero API cost.</li>
+      </ul>
+
+      <h2>Summary</h2>
+      <p>
+        Combining secure backend proxying, Dart Streams for real-time token rendering, and clean markdown UI delivers a responsive AI experience that scales safely in production.
+      </p>
+    </article>
+
+    <div class="author-box">
+      <img src="../assets/assets/me.png" alt="Rakesh Giri">
+      <div>
+        <h3 style="margin-bottom: 0.25rem;">Written by Rakesh Giri</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          Flutter &amp; Django Developer building mobile applications, AI assistants, and production Play Store products.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="logo">
+        <span class="logo-badge">&lt;RG /&gt;</span>
+        <span>Rakesh Giri</span>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="index.html">Blog</a>
+        <a href="../privacy-policy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+      <p class="footer-text">&copy; 2026 Rakesh Giri. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

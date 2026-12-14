@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Google Play Store Publishing &amp; App Signing Checklist for Flutter | Rakesh Giri</title>
+  <meta name="description" content="Complete step-by-step checklist for publishing Flutter Android apps to Google Play Store: keystores, App Bundles (.aab), R8 shrinking, Data Safety, and closed testing.">
+  <meta name="author" content="Rakesh Giri">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.girirakesh.com.np/blog/google-play-store-publishing-checklist.html">
+
+  <meta name="google-adsense-account" content="ca-pub-6412025947774744">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6412025947774744" crossorigin="anonymous"></script>
+
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">
+        <span class="logo-badge">&lt;RG /&gt;</span>
+        <span>Rakesh Giri</span>
+      </a>
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html#about" class="nav-link">About</a></li>
+          <li><a href="../index.html#skills" class="nav-link">Skills</a></li>
+          <li><a href="../index.html#projects" class="nav-link">Projects</a></li>
+          <li><a href="index.html" class="nav-link active">Blog</a></li>
+          <li><a href="../index.html#contact" class="btn-cta"><i class="fas fa-paper-plane"></i> Contact Me</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a>
+        <span>/</span>
+        <a href="index.html">Blog</a>
+        <span>/</span>
+        <span>Play Store Publishing Checklist</span>
+      </div>
+      <h1 class="article-header-title">Google Play Store Publishing &amp; App Signing Checklist for Flutter</h1>
+      <div class="article-header-meta">
+        <span><i class="fas fa-user"></i> Rakesh Giri</span>
+        <span><i class="fas fa-calendar-alt"></i> December 14, 2026</span>
+        <span><i class="fas fa-clock"></i> 9 min read</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="article-layout">
+    <article class="article-prose glass-card">
+      <p>
+        Shipping a Flutter app from your local emulator to real users on the <strong>Google Play Store</strong> involves much more than running <code>flutter build appbundle</code>. Having managed the end-to-end release lifecycle for <strong>NECX</strong>, <strong>Sargam FM</strong>, and <strong>Bainabatta</strong>, here is the exact pre-launch checklist I follow to avoid policy rejections and broken production builds.
+      </p>
+
+      <h2>1. Unique Application ID &amp; Versioning</h2>
+      <p>
+        Before your first release, verify your <code>applicationId</code> inside <code>android/app/build.gradle</code> (for example, <code>com.rakesh.necx</code>). Once published to Google Play, the package name can never be changed.
+      </p>
+      <p>
+        In <code>pubspec.yaml</code>, remember that Play Console requires the build number (the integer after <code>+</code>) to increment on every upload:
+      </p>
+      <pre><code>version: 1.2.0+14</code></pre>
+
+      <h2>2. Generate &amp; Back Up Your Upload Keystore</h2>
+      <p>
+        Generate a dedicated <code>upload-keystore.jks</code> using <code>keytool</code>, configure <code>android/key.properties</code>, and <strong>never commit your keystore or passwords to Git</strong>. Back up the <code>.jks</code> file in secure offline/cloud storage—losing it prevents future updates unless you go through Google Play key reset support.
+      </p>
+
+      <h2>3. Enable R8 Code Shrinking &amp; Test Release Mode</h2>
+      <p>
+        Always test the actual release build on a physical Android device before uploading, because R8 obfuscation can strip reflection classes used by JSON or Firebase plugins if ProGuard rules are missing.
+      </p>
+      <pre><code>flutter build appbundle --release</code></pre>
+
+      <h2>4. Target SDK &amp; Play Console Compliance</h2>
+      <ul>
+        <li><strong>Target API Level:</strong> Ensure <code>targetSdkVersion</code> meets Google Play's current annual requirement (API 34/35+).</li>
+        <li><strong>Privacy Policy URL:</strong> Host a public HTTPS Privacy Policy page explaining what user data (email, analytics, device tokens) your app collects and how users can request account deletion.</li>
+        <li><strong>Data Safety Form:</strong> Accurately declare Firebase Auth, Firestore, or AdMob SDK data collection in the Play Console Data Safety section.</li>
+        <li><strong>Permissions Audit:</strong> Remove unused permissions like <code>READ_EXTERNAL_STORAGE</code> or <code>CAMERA</code> if your app doesn't actively need them.</li>
+      </ul>
+
+      <h2>5. Closed Testing &amp; Store Assets</h2>
+      <p>
+        For new personal Play Console accounts, plan ahead for the 14-day closed testing requirement with active testers. Prepare high-contrast 1024&times;500 feature graphics, clean phone/tablet screenshots, and a clear app description that sets accurate expectations.
+      </p>
+    </article>
+
+    <div class="author-box">
+      <img src="../assets/assets/me.png" alt="Rakesh Giri">
+      <div>
+        <h3 style="margin-bottom: 0.25rem;">Written by Rakesh Giri</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          Flutter Developer with 3 live apps published on Google Play Store and hands-on experience in Play Console release management.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="logo">
+        <span class="logo-badge">&lt;RG /&gt;</span>
+        <span>Rakesh Giri</span>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="index.html">Blog</a>
+        <a href="../privacy-policy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+      <p class="footer-text">&copy; 2026 Rakesh Giri. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

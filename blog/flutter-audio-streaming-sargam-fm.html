@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Real-Time Audio Streaming in Flutter: Sargam FM Case Study | Rakesh Giri</title>
+  <meta name="description" content="How to implement reliable live radio and background audio streaming in Flutter with lock-screen media controls, buffering resilience, and audio_service.">
+  <meta name="author" content="Rakesh Giri">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.girirakesh.com.np/blog/flutter-audio-streaming-sargam-fm.html">
+
+  <meta name="google-adsense-account" content="ca-pub-6412025947774744">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6412025947774744" crossorigin="anonymous"></script>
+
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">
+        <span class="logo-badge">&lt;RG /&gt;</span>
+        <span>Rakesh Giri</span>
+      </a>
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html#about" class="nav-link">About</a></li>
+          <li><a href="../index.html#skills" class="nav-link">Skills</a></li>
+          <li><a href="../index.html#projects" class="nav-link">Projects</a></li>
+          <li><a href="index.html" class="nav-link active">Blog</a></li>
+          <li><a href="../index.html#contact" class="btn-cta"><i class="fas fa-paper-plane"></i> Contact Me</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a>
+        <span>/</span>
+        <a href="index.html">Blog</a>
+        <span>/</span>
+        <span>Real-Time Audio Streaming in Flutter</span>
+      </div>
+      <h1 class="article-header-title">Real-Time Audio Streaming in Flutter: Architecture &amp; Best Practices</h1>
+      <div class="article-header-meta">
+        <span><i class="fas fa-user"></i> Rakesh Giri</span>
+        <span><i class="fas fa-calendar-alt"></i> December 14, 2026</span>
+        <span><i class="fas fa-clock"></i> 7 min read</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="article-layout">
+    <article class="article-prose glass-card">
+      <p>
+        Playing a short sound effect in Flutter is straightforward, but building a 24/7 live radio streaming application like <strong>Sargam FM</strong> for Google Play Store introduces a completely different set of engineering challenges. Listeners expect the stream to keep playing when they lock their phone, switch to WhatsApp, or briefly pass through a weak mobile network zone.
+      </p>
+
+      <h2>1. Choosing the Right Audio Engine</h2>
+      <p>
+        For production live streaming (Icecast/Shoutcast MP3, AAC, or HLS streams), combining <code>just_audio</code> with <code>audio_service</code> provides rock-solid native ExoPlayer support on Android and AVPlayer on iOS.
+      </p>
+      <ul>
+        <li><strong>just_audio:</strong> Handles low-level audio decoding, buffering states, and live stream URLs.</li>
+        <li><strong>audio_service:</strong> Runs a foreground Android service with a persistent media notification and hooks into lock-screen / Bluetooth headset controls.</li>
+      </ul>
+
+      <h2>2. Setting Up a Background AudioHandler</h2>
+      <p>
+        Wrap your <code>AudioPlayer</code> inside a <code>BaseAudioHandler</code> so Android does not kill the stream when the user minimizes the app.
+      </p>
+
+      <pre><code>class RadioAudioHandler extends BaseAudioHandler {
+  final AudioPlayer _player = AudioPlayer();
+
+  RadioAudioHandler(String streamUrl) {
+    _init(streamUrl);
+  }
+
+  Future&lt;void&gt; _init(String streamUrl) async {
+    _player.playbackEventStream.listen((event) {
+      playbackState.add(playbackState.value.copyWith(
+        controls: [
+          _player.playing ? MediaControl.pause : MediaControl.play,
+          MediaControl.stop,
+        ],
+        playing: _player.playing,
+        processingState: const {
+          ProcessingState.idle: AudioProcessingState.idle,
+          ProcessingState.loading: AudioProcessingState.loading,
+          ProcessingState.buffering: AudioProcessingState.buffering,
+          ProcessingState.ready: AudioProcessingState.ready,
+          ProcessingState.completed: AudioProcessingState.completed,
+        }[_player.processingState]!,
+      ));
+    });
+
+    await _player.setAudioSource(AudioSource.uri(Uri.parse(streamUrl)));
+  }
+
+  @override
+  Future&lt;void&gt; play() =&gt; _player.play();
+
+  @override
+  Future&lt;void&gt; pause() =&gt; _player.pause();
+
+  @override
+  Future&lt;void&gt; stop() async {
+    await _player.stop();
+    await super.stop();
+  }
+}</code></pre>
+
+      <h2>3. Handling Network Drops &amp; Auto-Reconnection</h2>
+      <p>
+        On cellular 3G/4G networks, a radio stream can stall when the user switches towers or toggles between Wi-Fi and mobile data. Never leave the user stuck on an infinite loading spinner.
+      </p>
+      <ul>
+        <li>Monitor <code>playerStateStream</code> and <code>playbackEventStream</code> for <code>PlayerException</code> errors.</li>
+        <li>Use <code>connectivity_plus</code> to detect when internet connectivity returns and automatically call <code>setAudioSource</code> + <code>play()</code> if the user had not manually paused.</li>
+        <li>Display clear visual states: <em>Connecting</em>, <em>Live</em>, <em>Reconnecting</em>, and <em>Paused</em>.</li>
+      </ul>
+
+      <h2>4. Android Manifest &amp; Foreground Service Permissions</h2>
+      <p>
+        Starting with Android 13 and Android 14+, Google Play enforces strict foreground service declarations. Make sure your <code>AndroidManifest.xml</code> includes:
+      </p>
+      <pre><code>&lt;uses-permission android:name="android.permission.INTERNET" /&gt;
+&lt;uses-permission android:name="android.permission.WAKE_LOCK" /&gt;
+&lt;uses-permission android:name="android.permission.FOREGROUND_SERVICE" /&gt;
+&lt;uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" /&gt;</code></pre>
+
+      <div class="callout-box">
+        <strong>Play Store Review Tip:</strong>
+        Ensure your app uses <code>https://</code> stream URLs wherever possible, or explicitly configure <code>usesCleartextTraffic</code> only if your client radio station uses an HTTP Icecast port.
+      </div>
+
+      <h2>5. Audio Focus &amp; Phone Call Interruptions</h2>
+      <p>
+        Using <code>audio_session</code> alongside <code>just_audio</code> automatically pauses radio playback when an incoming phone call arrives or when YouTube starts playing, and cleanly resumes playback afterward.
+      </p>
+    </article>
+
+    <div class="author-box">
+      <img src="../assets/assets/me.png" alt="Rakesh Giri">
+      <div>
+        <h3 style="margin-bottom: 0.25rem;">Written by Rakesh Giri</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          Flutter Developer specializing in production mobile apps, live media streaming, and Google Play Store delivery.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="logo">
+        <span class="logo-badge">&lt;RG /&gt;</span>
+        <span>Rakesh Giri</span>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="index.html">Blog</a>
+        <a href="../privacy-policy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+      <p class="footer-text">&copy; 2026 Rakesh Giri. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

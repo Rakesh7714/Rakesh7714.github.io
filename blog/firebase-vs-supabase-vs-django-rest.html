@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Firebase vs Supabase vs Django REST Framework for Flutter | Rakesh Giri</title>
+  <meta name="description" content="Detailed engineering comparison of Firebase, Supabase, and Django REST Framework for Flutter mobile applications: database queries, auth, pricing, and scalability.">
+  <meta name="author" content="Rakesh Giri">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.girirakesh.com.np/blog/firebase-vs-supabase-vs-django-rest.html">
+
+  <meta name="google-adsense-account" content="ca-pub-6412025947774744">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6412025947774744" crossorigin="anonymous"></script>
+
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">
+        <span class="logo-badge">&lt;RG /&gt;</span>
+        <span>Rakesh Giri</span>
+      </a>
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html#about" class="nav-link">About</a></li>
+          <li><a href="../index.html#skills" class="nav-link">Skills</a></li>
+          <li><a href="../index.html#projects" class="nav-link">Projects</a></li>
+          <li><a href="index.html" class="nav-link active">Blog</a></li>
+          <li><a href="../index.html#contact" class="btn-cta"><i class="fas fa-paper-plane"></i> Contact Me</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a>
+        <span>/</span>
+        <a href="index.html">Blog</a>
+        <span>/</span>
+        <span>Firebase vs Supabase vs Django REST</span>
+      </div>
+      <h1 class="article-header-title">Backend Strategy for Mobile Apps: Firebase vs Supabase vs Django REST</h1>
+      <div class="article-header-meta">
+        <span><i class="fas fa-user"></i> Rakesh Giri</span>
+        <span><i class="fas fa-calendar-alt"></i> December 14, 2026</span>
+        <span><i class="fas fa-clock"></i> 7 min read</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="article-layout">
+    <article class="article-prose glass-card">
+      <p>
+        Selecting the right backend is one of the highest-leverage architectural decisions when starting a new Flutter project. Having built production apps across <strong>Firebase</strong>, <strong>Supabase</strong>, and <strong>Python / Django REST Framework</strong>, here is an objective breakdown of where each stack shines and where it creates friction.
+      </p>
+
+      <h2>Quick Comparison Matrix</h2>
+      <div class="comparison-table-wrap">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Criteria</th>
+              <th>Firebase</th>
+              <th>Supabase</th>
+              <th>Django REST Framework</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Database Model</td>
+              <td>NoSQL (Firestore)</td>
+              <td>PostgreSQL (Relational)</td>
+              <td>PostgreSQL / MySQL (ORM)</td>
+            </tr>
+            <tr>
+              <td>MVP Launch Speed</td>
+              <td>Fastest</td>
+              <td>Very Fast</td>
+              <td>Moderate</td>
+            </tr>
+            <tr>
+              <td>Complex Joins &amp; Reports</td>
+              <td>Difficult (Denormalize)</td>
+              <td>Excellent (Full SQL)</td>
+              <td>Excellent (Django ORM)</td>
+            </tr>
+            <tr>
+              <td>Push Notifications</td>
+              <td>Native (FCM)</td>
+              <td>Requires FCM / OneSignal</td>
+              <td>Requires FCM / Celery</td>
+            </tr>
+            <tr>
+              <td>Vendor Lock-in</td>
+              <td>High</td>
+              <td>Low (Open Source)</td>
+              <td>None</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>1. When to Choose Firebase</h2>
+      <p>
+        Firebase excels when you need rapid shipping, built-in offline persistence, Google/Phone authentication, and Firebase Cloud Messaging (FCM) push notifications out of the box. In apps like <strong>NECX</strong>, Firebase Auth and FCM handle user sessions and daily exam study reminders with almost zero server maintenance.
+      </p>
+      <p>
+        <strong>Watch out for:</strong> Complex relational queries (like multi-filter analytics or SQL aggregations) and unpredictable NoSQL read costs if listeners are not scoped carefully.
+      </p>
+
+      <h2>2. When to Choose Supabase</h2>
+      <p>
+        Supabase gives you a managed PostgreSQL database, Row Level Security (RLS), authentication, and file storage with an official <code>supabase_flutter</code> SDK. Whenever your app has relational data—such as exam categories, questions, user attempts, and leaderboards—SQL joins and foreign keys make data modeling dramatically cleaner than Firestore.
+      </p>
+
+      <h2>3. When to Choose Django REST Framework</h2>
+      <p>
+        For e-commerce marketplaces, payment gateway webhooks (eSewa, Khalti, Stripe), role-based admin dashboards, or heavy business logic, <strong>Django + DRF</strong> provides total control. Django's built-in admin panel also saves weeks of frontend admin work.
+      </p>
+
+      <div class="callout-box">
+        <strong>Hybrid Pattern I Use in Production:</strong>
+        Use <strong>Firebase Auth + FCM</strong> for identity and notifications, paired with <strong>Supabase</strong> or <strong>Django REST</strong> for structured relational data and complex business APIs.
+      </div>
+    </article>
+
+    <div class="author-box">
+      <img src="../assets/assets/me.png" alt="Rakesh Giri">
+      <div>
+        <h3 style="margin-bottom: 0.25rem;">Written by Rakesh Giri</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          Full-stack Mobile &amp; Backend Developer experienced in Flutter, Firebase, Supabase, Python, and Django REST Framework.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="logo">
+        <span class="logo-badge">&lt;RG /&gt;</span>
+        <span>Rakesh Giri</span>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="index.html">Blog</a>
+        <a href="../privacy-policy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+      <p class="footer-text">&copy; 2026 Rakesh Giri. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
