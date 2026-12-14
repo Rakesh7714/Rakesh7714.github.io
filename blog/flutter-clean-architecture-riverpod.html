@@ -116,7 +116,7 @@
         In small Flutter prototypes, placing HTTP requests, JSON parsing, and UI state inside a single <code>StatefulWidget</code> feels fast. Once an application grows to support authentication, offline caching, notifications, and multiple backend sources, that convenience turns into tight coupling: changing a single database field forces edits across unrelated screens.
       </p>
       <p>
-        In my own production work—specifically when building and maintaining <strong>NECX</strong> (a Nepal Engineering Council exam preparation app on Google Play Store) alongside client projects—separating business contracts from data sources with <strong>Clean Architecture</strong> and <strong>Riverpod</strong> made feature updates significantly safer. This article explains the practical architecture I use, along with its trade-offs, testing patterns, and limitations.
+        In my own production work—specifically when building and maintaining <strong><a href="case-studies/necx-exam-preparation-app.html">NECX</a></strong> (a Nepal Engineering Council exam preparation app on Google Play Store) alongside client projects—separating business contracts from data sources with <strong>Clean Architecture</strong> and <strong>Riverpod</strong> made feature updates significantly safer. This article explains the practical architecture I use, along with its trade-offs, testing patterns, and limitations.
       </p>
 
       <nav class="toc-box" aria-label="Table of Contents">

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>Case Study: Paisa Aayo – Payment Notification Speaker | Rakesh Giri</title>
+  <meta name="description" content="Engineering case study of Paisa Aayo, a live Google Play Store Flutter app that announces digital wallet and bank QR payment notifications aloud for Nepali merchants.">
+  <meta name="author" content="Rakesh Giri">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.girirakesh.com.np/blog/case-studies/paisa-aayo-payment-speaker.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.girirakesh.com.np/blog/case-studies/paisa-aayo-payment-speaker.html">
+  <meta property="og:title" content="Case Study: Paisa Aayo – Payment Notification Speaker">
+  <meta property="og:description" content="Background notification listening, text parsing, and Text-to-Speech voice alerts in Flutter for Nepali QR payments.">
+  <meta property="og:image" content="https://www.girirakesh.com.np/assets/assets/projects/shots/paisa_aayo_1.png">
+  <meta property="article:published_time" content="2026-12-14T00:00:00+05:45">
+
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=16">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Case Study: Paisa Aayo – Payment Notification Speaker",
+    "description": "Engineering case study of Paisa Aayo, a payment notification speaker app for Nepali merchants.",
+    "image": "https://www.girirakesh.com.np/assets/assets/projects/shots/paisa_aayo_1.png",
+    "datePublished": "2026-12-14T00:00:00+05:45",
+    "dateModified": "2026-12-14T00:00:00+05:45",
+    "author": { "@type": "Person", "name": "Rakesh Giri", "url": "https://www.girirakesh.com.np" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.girirakesh.com.np/blog/case-studies/paisa-aayo-payment-speaker.html" }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../../index.html" class="logo">
+        <span class="logo-badge">&lt;RG /&gt;</span>
+        <span>Rakesh Giri</span>
+      </a>
+      <div class="nav-right">
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="../../index.html#about" class="nav-link">About</a></li>
+            <li><a href="../../index.html#projects" class="nav-link">Projects</a></li>
+            <li><a href="../index.html" class="nav-link">Blog</a></li>
+            <li><a href="index.html" class="nav-link active" aria-current="page">Case Studies</a></li>
+            <li><a href="../../index.html#contact" class="btn btn-primary"><i data-lucide="send"></i> Contact Me</a></li>
+          </ul>
+        </nav>
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Light and Dark Theme" title="Switch Theme">
+            <i data-lucide="sun"></i>
+          </button>
+          <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="nav-links">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span>/</span>
+        <a href="../index.html">Blog</a>
+        <span>/</span>
+        <a href="index.html">Case Studies</a>
+        <span>/</span>
+        <span>Paisa Aayo</span>
+      </nav>
+      <h1 class="article-header-title">Paisa Aayo – Payment Notification Speaker</h1>
+      <div class="article-header-meta">
+        <span><i data-lucide="user"></i> Role: Solo Developer &amp; Publisher</span>
+        <span><i data-lucide="calendar"></i> December 14, 2026</span>
+        <span><i data-lucide="play"></i> Live on Google Play Store</span>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-content" class="article-layout">
+    <article class="article-prose glass-card">
+      <h2>1. Project Overview</h2>
+      <p>
+        <strong>Paisa Aayo</strong> is a Flutter-based Android utility application published on the Google Play Store (<a href="https://play.google.com/store/apps/details?id=com.rakesh.paisa_aayo" target="_blank" rel="noopener noreferrer">com.rakesh.paisa_aayo</a>). It acts as a software payment soundbox for Nepali merchants by listening for incoming digital payment notifications (eSewa, Khalti, Fonepay, and banking apps) and announcing received amounts aloud via Text-to-Speech (TTS).
+      </p>
+
+      <figure class="article-figure">
+        <div class="article-figure-grid">
+          <img src="../../assets/assets/projects/shots/paisa_aayo_1.png" alt="Paisa Aayo payment speaker dashboard" loading="lazy" decoding="async">
+          <img src="../../assets/assets/projects/shots/paisa_aayo_2.png" alt="Paisa Aayo recent payment announcements and settings" loading="lazy" decoding="async">
+        </div>
+        <figcaption>Actual screenshots from Paisa Aayo on Google Play Store.</figcaption>
+      </figure>
+
+      <h2>2. Problem Statement</h2>
+      <p>
+        During busy retail hours, shopkeepers accepting QR payments have to stop serving customers to unlock their phone and visually confirm whether a transfer actually arrived. Dedicated hardware payment soundboxes solve this, but introduce extra hardware cost, SIM/battery management, and vendor lock-in.
+      </p>
+
+      <h2>3. Goals and Requirements</h2>
+      <ul>
+        <li>Detect incoming notifications from supported Nepali digital wallets and mobile banking apps reliably in the background.</li>
+        <li>Filter out promotional, OTP, and outgoing transfer notifications so only received payments are announced.</li>
+        <li>Extract the payment amount and announce it clearly in Nepali or English via Text-to-Speech.</li>
+        <li>Maintain a local log of announced transactions on-device without requiring an external server.</li>
+      </ul>
+
+      <h2>4. My Actual Role &amp; Technology Stack</h2>
+      <p>
+        As the <strong>Solo Developer &amp; Publisher</strong>, I designed the UI, implemented Android notification listener integration, built the notification parsing rules, configured Text-to-Speech, and published the app on Google Play Store.
+      </p>
+      <ul>
+        <li><strong>Frontend:</strong> Flutter, Dart</li>
+        <li><strong>Android Platform APIs:</strong> Notification Listener Service, Foreground / Background Service</li>
+        <li><strong>Audio &amp; Persistence:</strong> Text-to-Speech (TTS), Local Storage</li>
+      </ul>
+
+      <h2>5. System Architecture</h2>
+      <p>
+        All processing happens locally on the merchant's Android device for low latency and privacy:
+      </p>
+
+      <pre><code>┌──────────────────────────────────────────────────────────┐
+│   Android NotificationListenerService (Background)       │
+└──────────────────────────┬───────────────────────────────┘
+                           │ packageName + title + body
+┌──────────────────────────▼───────────────────────────────┐
+│   Filter &amp; Amount Parser (Pure Dart)                     │
+│   - Allowlist wallet/bank package names                  │
+│   - Ignore promo / OTP / debit notifications             │
+│   - Extract NPR / Rs. amount                             │
+└──────────────┬──────────────────────────┬────────────────┘
+               │                          │
+┌──────────────▼──────────┐  ┌────────────▼────────────────┐
+│   Text-to-Speech Engine │  │   Local Transaction Log     │
+│   Announces amount      │  │   Displays recent alerts    │
+└─────────────────────────┘  └─────────────────────────────┘</code></pre>
+
+      <h2>6. Local Data Design</h2>
+      <p>
+        Instead of sending sensitive financial notification text to a remote server, Paisa Aayo stores only parsed local alert entries on-device:
+      </p>
+
+      <pre><code>class PaymentAlertRecord {
+  final String id;
+  final String sourceApp;
+  final String amountText;
+  final DateTime receivedAt;
+
+  const PaymentAlertRecord({
+    required this.id,
+    required this.sourceApp,
+    required this.amountText,
+    required this.receivedAt,
+  });
+}</code></pre>
+
+      <h2>7. Important Implementation Details</h2>
+      <p>
+        Notification parsing is isolated into pure Dart functions so regex patterns for different wallet formats (such as <code>Rs. 500</code>, <code>NPR 1,250.00</code>, or <code>रू ५००</code>) can be tested independently from Android services. Duplicate notification updates (when Android re-posts a summary notification) are deduplicated by hashing package name, content, and a short time window.
+      </p>
+
+      <h2>8. Challenges and Solutions</h2>
+      <ul>
+        <li><strong>Challenge — Aggressive OEM Battery Optimization:</strong> Devices from Xiaomi, Vivo, Oppo, and Samsung often kill background listeners after the screen locks. <strong>Solution:</strong> Guided users during onboarding to grant Notification Access and disable battery restrictions, alongside running a persistent foreground notification indicator.</li>
+        <li><strong>Challenge — False Positives from Promotional Alerts:</strong> Wallets frequently send marketing push notifications containing currency numbers. <strong>Solution:</strong> Required both a whitelisted source package and credit-specific keywords (e.g., "received", "credited") while excluding promotional/debit phrases.</li>
+      </ul>
+
+      <h2>9. Testing and Deployment</h2>
+      <p>
+        Parsing rules were tested against real notification payloads from Nepali wallets and banking apps, and background behavior was verified across physical Android devices with locked screens. The release App Bundle (<code>.aab</code>) was published via Google Play Console with explicit permission disclosures explaining why Notification Access is requested.
+      </p>
+
+      <h2>10. Key Engineering Lessons</h2>
+      <ul>
+        <li>On Android, background reliability depends heavily on respecting OS foreground service rules and educating users on OEM battery settings.</li>
+        <li>Keeping financial notification parsing strictly on-device minimizes privacy risk and eliminates server latency.</li>
+      </ul>
+    </article>
+
+    <div style="margin-top: 2.5rem;">
+      <h3>Related Reading</h3>
+      <div class="related-grid">
+        <a href="../google-play-store-publishing-checklist.html" class="glass-card">
+          <h4>Google Play Store Publishing Checklist</h4>
+          <p>How to handle Play Console permissions, Data Safety declarations, and release signing.</p>
+        </a>
+        <a href="mero-pasal-inventory-management.html" class="glass-card">
+          <h4>Case Study: Mero Pasal</h4>
+          <p>Retail inventory and sales management built for Nepali shopkeepers.</p>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../../index.html" class="logo">
+            <span class="logo-badge">&lt;RG /&gt;</span>
+            <span>Rakesh Giri</span>
+          </a>
+          <p class="footer-tagline">Flutter Developer building scalable mobile &amp; web products.</p>
+        </div>
+        <div class="footer-nav-group">
+          <div class="footer-links">
+            <a href="../../index.html">Home</a>
+            <a href="../index.html">Blog</a>
+            <a href="index.html">Case Studies</a>
+            <a href="../../privacy-policy.html">Privacy Policy</a>
+            <a href="../../terms.html">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-text">&copy; <span id="current-year">2026</span> Rakesh Giri. All rights reserved.</p>
+        <p class="footer-text">Kathmandu, Nepal &middot; girirakesh.com.np</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../script.js?v=15"></script>
+</body>
+</html>

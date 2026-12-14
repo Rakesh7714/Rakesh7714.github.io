@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>Engineering Case Studies | Rakesh Giri - Flutter Developer</title>
+  <meta name="description" content="Detailed engineering case studies of live Google Play Store Flutter applications built by Rakesh Giri: NECX, Paisa Aayo, Mero Pasal, and Radio Sargam FM.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.girirakesh.com.np/blog/case-studies/">
+
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=16">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../../index.html" class="logo">
+        <span class="logo-badge">&lt;RG /&gt;</span>
+        <span>Rakesh Giri</span>
+      </a>
+      <div class="nav-right">
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="../../index.html#about" class="nav-link">About</a></li>
+            <li><a href="../../index.html#skills" class="nav-link">Skills</a></li>
+            <li><a href="../../index.html#projects" class="nav-link">Projects</a></li>
+            <li><a href="../index.html" class="nav-link">Blog</a></li>
+            <li><a href="index.html" class="nav-link active" aria-current="page">Case Studies</a></li>
+            <li><a href="../../index.html#contact" class="btn btn-primary"><i data-lucide="send"></i> Contact Me</a></li>
+          </ul>
+        </nav>
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Light and Dark Theme" title="Switch Theme">
+            <i data-lucide="sun"></i>
+          </button>
+          <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="nav-links">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span>/</span>
+        <a href="../index.html">Blog</a>
+        <span>/</span>
+        <span>Case Studies</span>
+      </nav>
+      <h1 class="article-header-title">Engineering Case Studies</h1>
+      <p class="section-subtitle">
+        System architecture, database design, implementation trade-offs, and Play Store deployment lessons from real production applications.
+      </p>
+    </div>
+  </section>
+
+  <main id="main-content" class="section">
+    <div class="container">
+      <div class="projects-grid">
+        <article class="project-card flagship">
+          <div class="project-thumbnail shots-stage">
+            <img src="../../assets/assets/projects/shots/necx_1.png" alt="NECX Home Screen" loading="lazy" decoding="async">
+            <img src="../../assets/assets/projects/shots/necx_2.png" alt="NECX Quiz Screen" loading="lazy" decoding="async">
+          </div>
+          <div class="project-content">
+            <div class="project-badges-row">
+              <span class="project-type-pill">Personal Product</span>
+              <span class="project-status-pill live"><i data-lucide="play"></i> Live on Play Store</span>
+            </div>
+            <h2 class="project-title">NECX – Engineering Exam Preparation Platform</h2>
+            <p class="project-desc">
+              Architecture, Firebase + Supabase backend integration, Riverpod state management, and Play Store lifecycle for an educational Flutter app.
+            </p>
+            <div class="project-actions">
+              <a href="necx-exam-preparation-app.html" class="btn btn-primary">
+                <span>Read Case Study</span> <i data-lucide="arrow-right"></i>
+              </a>
+              <a href="https://play.google.com/store/apps/details?id=app.rakesh.NecX&hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <span>Play Store</span> <i data-lucide="arrow-up-right"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card flagship">
+          <div class="project-thumbnail shots-stage">
+            <img src="../../assets/assets/projects/shots/paisa_aayo_1.png" alt="Paisa Aayo Dashboard" loading="lazy" decoding="async">
+            <img src="../../assets/assets/projects/shots/paisa_aayo_2.png" alt="Paisa Aayo History Screen" loading="lazy" decoding="async">
+          </div>
+          <div class="project-content">
+            <div class="project-badges-row">
+              <span class="project-type-pill">Personal Product</span>
+              <span class="project-status-pill live"><i data-lucide="play"></i> Live on Play Store</span>
+            </div>
+            <h2 class="project-title">Paisa Aayo – Payment Notification Speaker</h2>
+            <p class="project-desc">
+              Android NotificationListenerService, background execution reliability, parsing Nepali wallet alerts, and Text-to-Speech synthesis.
+            </p>
+            <div class="project-actions">
+              <a href="paisa-aayo-payment-speaker.html" class="btn btn-primary">
+                <span>Read Case Study</span> <i data-lucide="arrow-right"></i>
+              </a>
+              <a href="https://play.google.com/store/apps/details?id=com.rakesh.paisa_aayo" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <span>Play Store</span> <i data-lucide="arrow-up-right"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card flagship">
+          <div class="project-thumbnail shots-stage">
+            <img src="../../assets/assets/projects/shots/meropasal_1.png" alt="Mero Pasal Inventory Dashboard" loading="lazy" decoding="async">
+            <img src="../../assets/assets/projects/shots/meropasal_2.png" alt="Mero Pasal Sales Screen" loading="lazy" decoding="async">
+          </div>
+          <div class="project-content">
+            <div class="project-badges-row">
+              <span class="project-type-pill">Personal Product</span>
+              <span class="project-status-pill live"><i data-lucide="play"></i> Live on Play Store</span>
+            </div>
+            <h2 class="project-title">Mero Pasal – Inventory &amp; Sales Management</h2>
+            <p class="project-desc">
+              Offline-friendly retail inventory tracking, billing workflows, stock movement data modeling, and daily sales reporting in Flutter.
+            </p>
+            <div class="project-actions">
+              <a href="mero-pasal-inventory-management.html" class="btn btn-primary">
+                <span>Read Case Study</span> <i data-lucide="arrow-right"></i>
+              </a>
+              <a href="https://play.google.com/store/apps/details?id=com.rakesh.meropasal&hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <span>Play Store</span> <i data-lucide="arrow-up-right"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card flagship">
+          <div class="project-thumbnail shots-stage">
+            <img src="../../assets/assets/projects/shots/sargamfm_1.png" alt="Radio Sargam FM Live Player" loading="lazy" decoding="async">
+            <img src="../../assets/assets/projects/shots/sargamfm_2.png" alt="Radio Sargam FM Interface" loading="lazy" decoding="async">
+          </div>
+          <div class="project-content">
+            <div class="project-badges-row">
+              <span class="project-type-pill">Client Project</span>
+              <span class="project-status-pill live"><i data-lucide="play"></i> Live on Play Store</span>
+            </div>
+            <h2 class="project-title">Radio Sargam FM – Live Audio Streaming</h2>
+            <p class="project-desc">
+              Client delivery from specification to Google Play launch: foreground media service, lock-screen controls, and stream reconnection.
+            </p>
+            <div class="project-actions">
+              <a href="radio-sargam-fm-live-streaming.html" class="btn btn-primary">
+                <span>Read Case Study</span> <i data-lucide="arrow-right"></i>
+              </a>
+              <a href="https://play.google.com/store/apps/details?id=com.radio.sargamfm&hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <span>Play Store</span> <i data-lucide="arrow-up-right"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../../index.html" class="logo">
+            <span class="logo-badge">&lt;RG /&gt;</span>
+            <span>Rakesh Giri</span>
+          </a>
+          <p class="footer-tagline">Flutter Developer building scalable mobile &amp; web products.</p>
+        </div>
+        <div class="footer-nav-group">
+          <div class="footer-links">
+            <a href="../../index.html">Home</a>
+            <a href="../index.html">Blog</a>
+            <a href="index.html">Case Studies</a>
+            <a href="../../privacy-policy.html">Privacy Policy</a>
+            <a href="../../terms.html">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-text">&copy; <span id="current-year">2026</span> Rakesh Giri. All rights reserved.</p>
+        <p class="footer-text">Kathmandu, Nepal &middot; girirakesh.com.np</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../script.js?v=15"></script>
+</body>
+</html>

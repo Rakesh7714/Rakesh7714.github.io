@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>Case Study: Radio Sargam FM – Live Audio Streaming | Rakesh Giri</title>
+  <meta name="description" content="Engineering case study of Radio Sargam FM, a client Flutter live radio streaming app on Google Play Store featuring background playback, lock-screen media controls, and stream recovery.">
+  <meta name="author" content="Rakesh Giri">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.girirakesh.com.np/blog/case-studies/radio-sargam-fm-live-streaming.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.girirakesh.com.np/blog/case-studies/radio-sargam-fm-live-streaming.html">
+  <meta property="og:title" content="Case Study: Radio Sargam FM – Live Audio Streaming">
+  <meta property="og:description" content="Client delivery case study: foreground media service, audio focus, and resilient live radio streaming in Flutter.">
+  <meta property="og:image" content="https://www.girirakesh.com.np/assets/assets/projects/shots/sargamfm_1.png">
+  <meta property="article:published_time" content="2026-12-14T00:00:00+05:45">
+
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=16">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Case Study: Radio Sargam FM – Live Audio Streaming",
+    "description": "Engineering case study of Radio Sargam FM, a client Flutter live radio streaming application.",
+    "image": "https://www.girirakesh.com.np/assets/assets/projects/shots/sargamfm_1.png",
+    "datePublished": "2026-12-14T00:00:00+05:45",
+    "dateModified": "2026-12-14T00:00:00+05:45",
+    "author": { "@type": "Person", "name": "Rakesh Giri", "url": "https://www.girirakesh.com.np" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.girirakesh.com.np/blog/case-studies/radio-sargam-fm-live-streaming.html" }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../../index.html" class="logo">
+        <span class="logo-badge">&lt;RG /&gt;</span>
+        <span>Rakesh Giri</span>
+      </a>
+      <div class="nav-right">
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="../../index.html#about" class="nav-link">About</a></li>
+            <li><a href="../../index.html#projects" class="nav-link">Projects</a></li>
+            <li><a href="../index.html" class="nav-link">Blog</a></li>
+            <li><a href="index.html" class="nav-link active" aria-current="page">Case Studies</a></li>
+            <li><a href="../../index.html#contact" class="btn btn-primary"><i data-lucide="send"></i> Contact Me</a></li>
+          </ul>
+        </nav>
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Light and Dark Theme" title="Switch Theme">
+            <i data-lucide="sun"></i>
+          </button>
+          <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="nav-links">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span>/</span>
+        <a href="../index.html">Blog</a>
+        <span>/</span>
+        <a href="index.html">Case Studies</a>
+        <span>/</span>
+        <span>Radio Sargam FM</span>
+      </nav>
+      <h1 class="article-header-title">Radio Sargam FM – Live Audio Streaming</h1>
+      <div class="article-header-meta">
+        <span><i data-lucide="user"></i> Role: Lead Mobile Developer (Client Project)</span>
+        <span><i data-lucide="calendar"></i> December 14, 2026</span>
+        <span><i data-lucide="play"></i> Live on Google Play Store</span>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-content" class="article-layout">
+    <article class="article-prose glass-card">
+      <h2>1. Project Overview</h2>
+      <p>
+        <strong>Radio Sargam FM</strong> is a client mobile application built with Flutter and published on Google Play Store (<a href="https://play.google.com/store/apps/details?id=com.radio.sargamfm&hl=en" target="_blank" rel="noopener noreferrer">com.radio.sargamfm</a>). Built from initial specification to Play Store launch, it delivers 24/7 live FM radio streaming, background playback, lock-screen media controls, and station branding.
+      </p>
+
+      <figure class="article-figure">
+        <div class="article-figure-grid">
+          <img src="../../assets/assets/projects/shots/sargamfm_1.png" alt="Radio Sargam FM live streaming player screen" loading="lazy" decoding="async">
+          <img src="../../assets/assets/projects/shots/sargamfm_2.png" alt="Radio Sargam FM station info and program interface" loading="lazy" decoding="async">
+        </div>
+        <figcaption>Actual screenshots from Radio Sargam FM on Google Play Store.</figcaption>
+      </figure>
+
+      <h2>2. Problem Statement</h2>
+      <p>
+        Listeners outside FM tower range or using mobile phones without built-in FM tuners needed a reliable way to listen to the station over Wi-Fi and cellular data—without the stream cutting off when locking the screen or switching apps.
+      </p>
+
+      <h2>3. Goals and Requirements</h2>
+      <ul>
+        <li>Continuous live audio streaming in the background and on locked screens.</li>
+        <li>System media notification and lock-screen Play/Pause/Stop controls.</li>
+        <li>Graceful handling of incoming phone calls, audio focus changes, and cellular network drops.</li>
+        <li>Clean, responsive station branding aligned with the broadcaster's visual identity.</li>
+      </ul>
+
+      <h2>4. My Actual Role &amp; Technology Stack</h2>
+      <p>
+        As the <strong>Lead Mobile Developer</strong> on this client project, I translated station requirements into a production Flutter application, implemented the native background audio service, configured Android foreground service permissions, and managed Play Store publishing and updates.
+      </p>
+      <ul>
+        <li><strong>Frontend:</strong> Flutter, Dart, Responsive UI</li>
+        <li><strong>Audio &amp; Background Playback:</strong> <code>just_audio</code>, <code>audio_service</code>, <code>audio_session</code></li>
+        <li><strong>Services:</strong> Firebase, Network Connectivity Monitoring</li>
+      </ul>
+
+      <h2>5. System Architecture</h2>
+      <p>
+        The audio player runs inside a dedicated <code>AudioHandler</code> bound to Android's foreground media service so playback survives UI backgrounding:
+      </p>
+
+      <pre><code>┌──────────────────────────────────────────────────────────┐
+│                 Flutter Player UI                        │
+│     Play/Pause · Live Status · Buffering Indicator       │
+└──────────────────────────┬───────────────────────────────┘
+                           │ AudioHandler stream &amp; commands
+┌──────────────────────────▼───────────────────────────────┐
+│        audio_service (Foreground Media Service)          │
+│   Lock-screen controls · Persistent Media Notification   │
+└──────────────────────────┬───────────────────────────────┘
+                           │
+┌──────────────────────────▼───────────────────────────────┐
+│        just_audio (ExoPlayer / AVPlayer)                 │
+│   Stream decoding · Buffering · audio_session focus      │
+└──────────────────────────────────────────────────────────┘</code></pre>
+
+      <h2>6. Important Implementation Details</h2>
+      <p>
+        See the full technical breakdown in <a href="../flutter-audio-streaming-sargam-fm.html">Real-Time Audio Streaming in Flutter: Architecture &amp; Best Practices</a>, including the <code>BaseAudioHandler</code> setup and Android 13/14+ <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code> manifest declarations.
+      </p>
+
+      <h2>7. Challenges and Solutions</h2>
+      <ul>
+        <li><strong>Challenge — Stream Stalls on Network Switches:</strong> Moving between Wi-Fi and 4G interrupts long-lived HTTP audio streams. <strong>Solution:</strong> Monitored playback exceptions and connectivity changes to trigger clean stream re-initialization when the user had not manually paused.</li>
+        <li><strong>Challenge — Call &amp; Media Interruptions:</strong> Playing over incoming phone calls or other media apps creates poor UX. <strong>Solution:</strong> Configured <code>audio_session</code> for music playback so calls automatically pause/duck audio cleanly.</li>
+      </ul>
+
+      <h2>8. Testing and Deployment</h2>
+      <p>
+        Playback behavior was tested on physical Android devices across locked-screen states, Bluetooth headset button events, and airplane-mode reconnect scenarios before releasing signed <code>.aab</code> builds to Google Play Store.
+      </p>
+
+      <h2>9. Key Engineering Lessons</h2>
+      <ul>
+        <li>Never rely on in-UI <code>AudioPlayer</code> instances for radio apps; always wrap playback inside a foreground media service.</li>
+        <li>Explicit connection states (<em>Connecting</em>, <em>Buffering</em>, <em>Live</em>, <em>Reconnecting</em>) prevent users from assuming the app has frozen on slow networks.</li>
+      </ul>
+    </article>
+
+    <div style="margin-top: 2.5rem;">
+      <h3>Related Reading</h3>
+      <div class="related-grid">
+        <a href="../flutter-audio-streaming-sargam-fm.html" class="glass-card">
+          <h4>Real-Time Audio Streaming in Flutter</h4>
+          <p>Technical guide to audio_service, ExoPlayer, and background media controls.</p>
+        </a>
+        <a href="necx-exam-preparation-app.html" class="glass-card">
+          <h4>Case Study: NECX</h4>
+          <p>Solo-built educational exam preparation platform on Google Play Store.</p>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../../index.html" class="logo">
+            <span class="logo-badge">&lt;RG /&gt;</span>
+            <span>Rakesh Giri</span>
+          </a>
+          <p class="footer-tagline">Flutter Developer building scalable mobile &amp; web products.</p>
+        </div>
+        <div class="footer-nav-group">
+          <div class="footer-links">
+            <a href="../../index.html">Home</a>
+            <a href="../index.html">Blog</a>
+            <a href="index.html">Case Studies</a>
+            <a href="../../privacy-policy.html">Privacy Policy</a>
+            <a href="../../terms.html">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-text">&copy; <span id="current-year">2026</span> Rakesh Giri. All rights reserved.</p>
+        <p class="footer-text">Kathmandu, Nepal &middot; girirakesh.com.np</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../script.js?v=15"></script>
+</body>
+</html>
