@@ -12,7 +12,7 @@
 
   --text-primary: #F5F7FA;
   --text-secondary: #A1A1AA;
-  --text-muted: #717784;
+  --text-muted: #8E95A3;
 
   --accent: #A3E635;
   --accent-hover: #BBEF63;
@@ -146,12 +146,22 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Disable decorative background orbs */
-.bg-glow-1,
-.bg-glow-2,
-.avatar-glow,
-.floating-badge {
-  display: none !important;
+/* Accessible Skip Link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-4);
+  z-index: 2000;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-btn);
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: var(--space-4);
 }
 
 .container {
@@ -745,6 +755,7 @@ button:focus-visible {
   align-items: flex-start;
 }
 
+.about-pillar h3,
 .about-pillar h4 {
   font-size: var(--text-body);
   font-weight: 600;
@@ -1637,59 +1648,6 @@ button:focus-visible {
 textarea.form-control {
   min-height: 128px;
   resize: vertical;
-}
-
-/* ==========================================================================
-   MODAL (LEGACY COMPATIBILITY)
-   ========================================================================== */
-.modal-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background-color: rgba(17, 19, 24, 0.85);
-  z-index: 2000;
-  justify-content: center;
-  align-items: center;
-  padding: var(--space-6);
-}
-
-.modal-overlay.active {
-  display: flex;
-}
-
-.modal-content {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  max-width: 780px;
-  width: 100%;
-  max-height: 85vh;
-  overflow-y: auto;
-  padding: var(--space-8);
-  position: relative;
-}
-
-.modal-title {
-  font-size: var(--text-card);
-  font-weight: 600;
-  margin-bottom: var(--space-5);
-  color: var(--text-primary);
-}
-
-.modal-close {
-  position: absolute;
-  top: var(--space-5);
-  right: var(--space-5);
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border);
-  color: var(--text-primary);
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-btn);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
 }
 
 /* ==========================================================================

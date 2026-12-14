@@ -26,11 +26,11 @@
   <meta property="og:image" content="https://www.girirakesh.com.np/assets/assets/me_avatar.jpg">
 
   <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://www.girirakesh.com.np/">
-  <meta property="twitter:title" content="Rakesh Giri | Flutter Developer · Mobile & Web">
-  <meta property="twitter:description" content="Flutter Developer with 2+ years of hands-on experience designing, developing, and publishing production-ready mobile applications on Google Play Store.">
-  <meta property="twitter:image" content="https://www.girirakesh.com.np/assets/assets/me_avatar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://www.girirakesh.com.np/">
+  <meta name="twitter:title" content="Rakesh Giri | Flutter Developer · Mobile & Web">
+  <meta name="twitter:description" content="Flutter Developer with 2+ years of hands-on experience designing, developing, and publishing production-ready mobile applications on Google Play Store.">
+  <meta name="twitter:image" content="https://www.girirakesh.com.np/assets/assets/me_avatar.jpg">
 
   <!-- Favicon & Icons -->
   <link rel="icon" type="image/png" href="favicon.png">
@@ -43,33 +43,46 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=14">
+  <link rel="stylesheet" href="styles.css?v=15">
 
   <!-- JSON-LD Structured Data Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Rakesh Giri",
-    "jobTitle": "Flutter Developer",
-    "url": "https://www.girirakesh.com.np",
-    "image": "https://www.girirakesh.com.np/assets/assets/me_avatar.jpg",
-    "sameAs": [
-      "https://github.com/Rakesh7714",
-      "https://www.linkedin.com/in/rakesh-giri-1777ab209/",
-      "https://www.facebook.com/rakesh7714/",
-      "https://www.instagram.com/_rakesh_2ll/"
-    ],
-    "knowsAbout": ["Flutter", "Dart", "Riverpod", "BLoC", "Firebase", "Python", "Django", "Mobile App Development", "Clean Architecture", "Google Play Store Publishing"],
-    "description": "Flutter Developer with 2+ years of hands-on experience designing, developing, and publishing production-ready mobile applications on Google Play Store."
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://www.girirakesh.com.np/#person",
+        "name": "Rakesh Giri",
+        "jobTitle": "Flutter Developer",
+        "url": "https://www.girirakesh.com.np",
+        "image": "https://www.girirakesh.com.np/assets/assets/me_avatar.jpg",
+        "email": "mailto:rakeshgirirg224@gmail.com",
+        "sameAs": [
+          "https://github.com/Rakesh7714",
+          "https://www.linkedin.com/in/rakesh-giri-1777ab209/",
+          "https://www.facebook.com/rakesh7714/",
+          "https://www.instagram.com/_rakesh_2ll/"
+        ],
+        "knowsAbout": ["Flutter", "Dart", "Riverpod", "BLoC", "Firebase", "Python", "Django", "Mobile App Development", "Clean Architecture", "Google Play Store Publishing"],
+        "description": "Flutter Developer with 2+ years of hands-on experience designing, developing, and publishing production-ready mobile applications on Google Play Store."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.girirakesh.com.np/#website",
+        "url": "https://www.girirakesh.com.np",
+        "name": "Rakesh Giri | Flutter Developer Portfolio",
+        "description": "Portfolio and Flutter engineering blog of Rakesh Giri, featuring live Google Play Store applications and technical case studies.",
+        "publisher": {
+          "@id": "https://www.girirakesh.com.np/#person"
+        }
+      }
+    ]
   }
   </script>
 </head>
 <body>
-
-  <!-- Background Ambient Glow -->
-  <div class="bg-glow-1"></div>
-  <div class="bg-glow-2"></div>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Navigation Bar -->
   <header class="navbar">
@@ -104,7 +117,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- Hero Section -->
     <section class="hero-section" id="hero">
       <div class="container">
@@ -154,7 +167,7 @@
           <div class="hero-visual">
             <div class="avatar-wrapper">
               <div class="avatar-img-container">
-                <img src="assets/assets/me_avatar.jpg" alt="Rakesh Giri - Flutter Developer" loading="eager">
+                <img src="assets/assets/me_avatar.jpg" alt="Rakesh Giri - Flutter Developer" width="340" height="340" fetchpriority="high" decoding="async">
               </div>
             </div>
           </div>
@@ -186,21 +199,21 @@
               <div class="about-pillar">
                 <div class="skill-icon-box"><i data-lucide="git-branch"></i></div>
                 <div>
-                  <h4>Clean Architecture</h4>
+                  <h3>Clean Architecture</h3>
                   <p>Repository pattern, testability, and decoupled layers.</p>
                 </div>
               </div>
               <div class="about-pillar">
                 <div class="skill-icon-box"><i data-lucide="cloud"></i></div>
                 <div>
-                  <h4>Full Backend Sync</h4>
+                  <h3>Full Backend Sync</h3>
                   <p>Firebase Auth, Firestore, Supabase, &amp; Django REST.</p>
                 </div>
               </div>
               <div class="about-pillar">
                 <div class="skill-icon-box"><i data-lucide="rocket"></i></div>
                 <div>
-                  <h4>Store Deployment</h4>
+                  <h3>Store Deployment</h3>
                   <p>App signing, versioning, release tracks, &amp; compliance.</p>
                 </div>
               </div>
@@ -693,7 +706,7 @@
           <!-- Project 5: Bainabatta -->
           <article class="project-card" data-category="playstore client">
             <div class="project-thumbnail shots-stage">
-              <img src="assets/assets/projects/shots/bainabatta_1.png" alt="Bainabatta E-Commerce App Screenshot" loading="lazy">
+              <img src="assets/assets/projects/shots/bainabatta_1_opt.jpg" alt="Bainabatta E-Commerce App Screenshot" loading="lazy" decoding="async">
               <img src="assets/assets/projects/bainabatta.png?v=2" alt="Bainabatta App Branding" loading="lazy">
             </div>
             <div class="project-content">
@@ -814,7 +827,7 @@
           <!-- Project 8: ChatGPT AI Assistant -->
           <article class="project-card" data-category="web">
             <div class="project-thumbnail">
-              <img src="assets/assets/projects/chatgptc.png" alt="ChatGPT AI Assistant Flutter App" loading="lazy">
+              <img src="assets/assets/projects/chatgptc_opt.jpg" alt="ChatGPT AI Assistant Flutter App" loading="lazy" decoding="async">
             </div>
             <div class="project-content">
               <div class="project-badges-row">
@@ -906,7 +919,7 @@
           <!-- Article 1 -->
           <article class="glass-card article-card">
             <div class="article-thumb">
-              <img src="assets/assets/flutter_banner.png" alt="Flutter Clean Architecture with Riverpod" loading="lazy">
+              <img src="assets/assets/flutter_banner_opt.jpg" alt="Flutter Clean Architecture with Riverpod" loading="lazy" decoding="async">
             </div>
             <div class="article-meta">
               <span class="article-category">Architecture</span>
@@ -942,7 +955,7 @@
           <!-- Article 3 -->
           <article class="glass-card article-card">
             <div class="article-thumb">
-              <img src="assets/assets/projects/chatgptc.png" alt="Integrating AI and LLM Streaming into Flutter" loading="lazy">
+              <img src="assets/assets/projects/chatgptc_opt.jpg" alt="Integrating AI and LLM Streaming into Flutter" loading="lazy" decoding="async">
             </div>
             <div class="article-meta">
               <span class="article-category">AI &amp; Streams</span>
@@ -1108,16 +1121,6 @@
     </section>
   </main>
 
-  <!-- Article Modal -->
-  <div class="modal-overlay" id="article-modal">
-    <div class="modal-content">
-      <button class="modal-close" id="modal-close" aria-label="Close Article Modal">&times;</button>
-      <div class="article-meta" id="modal-date" style="margin-bottom: 0.5rem;"></div>
-      <h2 id="modal-title" class="modal-title"></h2>
-      <div class="modal-body" id="modal-body"></div>
-    </div>
-  </div>
-
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-content">
@@ -1165,6 +1168,6 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="script.js?v=14"></script>
+  <script src="script.js?v=15"></script>
 </body>
 </html>
