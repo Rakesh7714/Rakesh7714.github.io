@@ -61,7 +61,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (returnFocus) mobileToggle.focus();
     };
 
-    mobileToggle.addEventListener('click', () => {
+    mobileToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
       const isOpen = navLinks.classList.toggle('active');
       setMobileMenuIcon(isOpen);
     });

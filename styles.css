@@ -28,8 +28,8 @@
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
-  --text-hero: 64px;
-  --text-section: 40px;
+  --text-hero: clamp(36px, 4.5vw, 64px);
+  --text-section: clamp(32px, 3vw, 40px);
   --text-card: 20px;
   --text-sub: 18px;
   --text-body: 16px;
@@ -207,6 +207,7 @@ a:hover {
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
+  min-height: 44px;
   padding: 12px 20px;
   border-radius: 8px;
   font-family: var(--font-sans);
@@ -352,8 +353,8 @@ a:hover {
 
 .theme-toggle,
 .mobile-toggle {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-btn);
   border: 1px solid var(--border);
   background-color: var(--bg-secondary);
@@ -363,6 +364,11 @@ a:hover {
   justify-content: center;
   cursor: pointer;
   transition: var(--transition);
+}
+
+.theme-toggle svg,
+.mobile-toggle svg {
+  pointer-events: none;
 }
 
 .theme-toggle:hover,
@@ -393,6 +399,23 @@ a:hover {
     padding: var(--space-6) var(--container-px);
     gap: var(--space-4);
     display: none;
+  }
+
+  .nav-links .nav-link {
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-link-item,
+  .article-read-more,
+  .copy-email-btn,
+  .footer-links a,
+  .contact-details a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 
   .nav-links .btn-cta,
@@ -1104,6 +1127,7 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  min-height: 44px;
   background: transparent;
   border: none;
   color: var(--text-secondary);
@@ -1557,8 +1581,8 @@ button:focus-visible {
 }
 
 .social-btn {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-btn);
   background-color: var(--bg-secondary);
   border: 1px solid var(--border);
