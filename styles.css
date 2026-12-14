@@ -496,20 +496,30 @@ button:focus-visible {
    HERO SECTION
    ========================================================================== */
 .hero-section {
-  padding: var(--space-24) 0;
-}
-
-@media (max-width: 768px) {
-  .hero-section {
-    padding: var(--space-16) 0;
-  }
+  padding: var(--space-30) 0 var(--space-24);
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
-  gap: var(--space-10);
+  gap: var(--space-12);
   align-items: center;
+}
+
+.hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.hero-eyebrow {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
 .hero-badge {
@@ -523,12 +533,11 @@ button:focus-visible {
   font-size: var(--text-xs);
   font-weight: 500;
   color: var(--text-secondary);
-  margin-bottom: var(--space-6);
 }
 
 .hero-badge .pulse {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   background-color: var(--accent);
   border-radius: var(--radius-full);
 }
@@ -537,36 +546,46 @@ button:focus-visible {
   font-size: var(--text-hero);
   font-weight: 700;
   letter-spacing: -0.03em;
-  margin-bottom: var(--space-4);
-}
-
-.hero-subtitle {
-  font-size: var(--text-sub);
-  font-weight: 400;
-  color: var(--text-secondary);
-  line-height: var(--lh-small);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-5);
 }
 
 .hero-bio {
-  font-size: var(--text-body);
+  font-size: var(--text-sub);
   font-weight: 400;
   color: var(--text-secondary);
   line-height: var(--lh-body);
   margin-bottom: var(--space-8);
-  max-width: 65ch;
-}
-
-.hero-bio strong {
-  color: var(--text-primary);
-  font-weight: 600;
+  max-width: 60ch;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4);
-  margin-bottom: var(--space-10);
+  margin-bottom: var(--space-8);
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border);
+}
+
+.hero-link-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 200ms ease;
+}
+
+.hero-link-item:hover {
+  color: var(--accent);
 }
 
 .hero-stats {
