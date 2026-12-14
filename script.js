@@ -243,19 +243,95 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Contact Form Handler
+  // Dynamic Copyright Year
+  const yearEl = document.getElementById('current-year');
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  // One-Click Copy Email
+  const copyEmailBtn = document.getElementById('copy-email-btn');
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('rakeshgirirg224@gmail.com');
+        copyEmailBtn.innerHTML = '<i data-lucide="check"></i> Copied';
+        renderIcons();
+        setTimeout(() => {
+          copyEmailBtn.innerHTML = '<i data-lucide="copy"></i> Copy';
+          renderIcons();
+        }, 2000);
+      } catch {
+        // Fallback ignored if clipboard unavailable
+      }
+    });
+  }
+
+  // Contact Form Handler with Validation, Loading State & Spam Protection
   const contactForm = document.getElementById('contact-form');
+  const formLoadedAt = Date.now();
   if (contactForm) {
+    const feedbackEl = document.getElementById('form-feedback');
+    const submitBtn = document.getElementById('submit-btn');
+
+    const showFeedback = (type, text) => {
+      if (!feedbackEl) return;
+      feedbackEl.className = `form-feedback ${type}`;
+      feedbackEl.textContent = text;
+    };
+
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('name').value;
-      const email = document.getElementById('email').value;
-      const message = document.getElementById('message').value;
 
-      const subject = encodeURIComponent(`Portfolio Message from ${name}`);
+      // Honeypot & timing spam check
+      const honeypot = document.getElementById('company_website');
+      if ((honeypot && honeypot.value.trim() !== '') || Date.now() - formLoadedAt < 1500) {
+        showFeedback('error', 'Submission blocked by spam protection. Please try again.');
+        return;
+      }
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subjectInput = document.getElementById('subject') ? document.getElementById('subject').value.trim() : '';
+      const message = document.getElementById('message').value.trim();
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (name.length < 2) {
+        showFeedback('error', 'Please enter your name (at least 2 characters).');
+        return;
+      }
+      if (!emailRegex.test(email)) {
+        showFeedback('error', 'Please enter a valid email address.');
+        return;
+      }
+      if (subjectInput.length < 3) {
+        showFeedback('error', 'Please enter a subject (at least 3 characters).');
+        return;
+      }
+      if (message.length < 10) {
+        showFeedback('error', 'Please write a message of at least 10 characters.');
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i data-lucide="loader-2"></i> Preparing Email...';
+        renderIcons();
+      }
+
+      const subject = encodeURIComponent(`${subjectInput} — from ${name}`);
       const body = encodeURIComponent(`Hi Rakesh,\n\n${message}\n\nFrom: ${name} (${email})`);
 
-      window.location.href = `mailto:rakeshgirirg224@gmail.com?subject=${subject}&body=${body}`;
+      setTimeout(() => {
+        window.location.href = `mailto:rakeshgirirg224@gmail.com?subject=${subject}&body=${body}`;
+        showFeedback('success', 'Your email client has been opened with your message. You can also email rakeshgirirg224@gmail.com directly.');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i data-lucide="send"></i> Send Message';
+          renderIcons();
+        }
+        contactForm.reset();
+      }, 350);
     });
   }
 });
