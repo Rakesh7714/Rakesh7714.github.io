@@ -4,26 +4,54 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
   <title>Riverpod vs BLoC vs GetX: Choosing Flutter State Management | Rakesh Giri</title>
-  <meta name="description" content="Practical comparison of Riverpod, BLoC, and GetX in Flutter: boilerplate, compile-time safety, testability, and which one fits your next mobile app.">
+  <meta name="description" content="Practical engineering comparison of Riverpod, BLoC/Cubit, and GetX in Flutter: compile-time safety, boilerplate, lifecycle disposal, testing, and production trade-offs.">
   <meta name="author" content="Rakesh Giri">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.girirakesh.com.np/blog/flutter-state-management-riverpod-bloc-getx.html">
 
-  <meta name="google-adsense-account" content="ca-pub-6412025947774744">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6412025947774744" crossorigin="anonymous"></script>
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.girirakesh.com.np/blog/flutter-state-management-riverpod-bloc-getx.html">
+  <meta property="og:title" content="Riverpod vs BLoC vs GetX: Choosing Flutter State Management">
+  <meta property="og:description" content="An honest, code-backed comparison of Riverpod, BLoC, and GetX based on production Flutter apps.">
+  <meta property="og:image" content="https://www.girirakesh.com.np/assets/assets/projects/shots/necx_1.png">
+  <meta property="article:published_time" content="2026-12-14T00:00:00+05:45">
+  <meta property="article:modified_time" content="2026-12-14T00:00:00+05:45">
+  <meta property="article:author" content="Rakesh Giri">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Riverpod vs BLoC vs GetX: Choosing Flutter State Management">
+  <meta name="twitter:description" content="Compare Riverpod, BLoC, and GetX on compile-time safety, testability, async state, and team scalability.">
+  <meta name="twitter:image" content="https://www.girirakesh.com.np/assets/assets/projects/shots/necx_1.png">
 
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
   <link rel="stylesheet" href="../styles.css?v=17">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Riverpod vs BLoC vs GetX: Choosing Flutter State Management",
+    "description": "Practical engineering comparison of Riverpod, BLoC/Cubit, and GetX in Flutter.",
+    "image": "https://www.girirakesh.com.np/assets/assets/projects/shots/necx_1.png",
+    "datePublished": "2026-12-14T00:00:00+05:45",
+    "dateModified": "2026-12-14T00:00:00+05:45",
+    "author": { "@type": "Person", "name": "Rakesh Giri", "url": "https://www.girirakesh.com.np" },
+    "publisher": { "@type": "Person", "name": "Rakesh Giri", "url": "https://www.girirakesh.com.np" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.girirakesh.com.np/blog/flutter-state-management-riverpod-bloc-getx.html" }
+  }
+  </script>
 </head>
 <body>
-  <div class="bg-glow-1"></div>
-  <div class="bg-glow-2"></div>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
     <div class="container nav-container">
@@ -31,99 +59,351 @@
         <span class="logo-badge">&lt;RG /&gt;</span>
         <span>Rakesh Giri</span>
       </a>
-      <nav>
-        <ul class="nav-links" id="nav-links">
-          <li><a href="../index.html#about" class="nav-link">About</a></li>
-          <li><a href="../index.html#skills" class="nav-link">Skills</a></li>
-          <li><a href="../index.html#projects" class="nav-link">Projects</a></li>
-          <li><a href="index.html" class="nav-link active">Blog</a></li>
-          <li><a href="../index.html#contact" class="btn-cta"><i class="fas fa-paper-plane"></i> Contact Me</a></li>
-        </ul>
-      </nav>
-      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
-        <i class="fas fa-bars"></i>
-      </button>
+      <div class="nav-right">
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="../index.html#about" class="nav-link">About</a></li>
+            <li><a href="../index.html#skills" class="nav-link">Skills</a></li>
+            <li><a href="../index.html#projects" class="nav-link">Projects</a></li>
+            <li><a href="index.html" class="nav-link active" aria-current="page">Blog</a></li>
+            <li><a href="../index.html#contact" class="btn btn-primary"><i data-lucide="send"></i> Contact Me</a></li>
+          </ul>
+        </nav>
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Light and Dark Theme" title="Switch Theme">
+            <i data-lucide="sun"></i>
+          </button>
+          <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="nav-links">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
   <section class="page-hero">
     <div class="container">
-      <div class="breadcrumb">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="../index.html">Home</a>
         <span>/</span>
         <a href="index.html">Blog</a>
         <span>/</span>
         <span>Riverpod vs BLoC vs GetX</span>
-      </div>
+      </nav>
       <h1 class="article-header-title">Riverpod vs BLoC vs GetX: Choosing Flutter State Management</h1>
       <div class="article-header-meta">
-        <span><i class="fas fa-user"></i> Rakesh Giri</span>
-        <span><i class="fas fa-calendar-alt"></i> December 14, 2026</span>
-        <span><i class="fas fa-clock"></i> 7 min read</span>
+        <span><i data-lucide="user"></i> Rakesh Giri</span>
+        <span><i data-lucide="calendar"></i> Published &amp; Updated: December 14, 2026</span>
+        <span><i data-lucide="clock"></i> 11 min read</span>
       </div>
     </div>
   </section>
 
-  <main class="article-layout">
+  <main id="main-content" class="article-layout">
     <article class="article-prose glass-card">
       <p>
-        Every Flutter developer eventually faces the same debate: should you build your next app with <strong>Riverpod</strong>, <strong>BLoC</strong>, or <strong>GetX</strong>? Having shipped production applications using all three across solo products and client teams, the honest answer depends on team size, project lifespan, and strictness requirements.
+        Every Flutter developer eventually runs into the same architectural fork in the road: should a new app use <strong>Riverpod</strong>, <strong>BLoC / Cubit</strong>, or <strong>GetX</strong>? Online discussions often turn this into an ideological debate, but in real production work the choice comes down to practical engineering constraints: team size, how strict you want state transitions to be, how easy it is to write tests, and how cleanly dependencies are disposed.
+      </p>
+      <p>
+        Having built and maintained production Flutter applications across solo products like <strong><a href="case-studies/necx-exam-preparation-app.html">NECX</a></strong> and <strong><a href="case-studies/mero-pasal-inventory-management.html">Mero Pasal</a></strong> as well as team and client codebases, I have worked with all three libraries. This guide compares them using real implementation patterns, trade-offs, and debugging lessons rather than hype.
       </p>
 
-      <h2>1. Riverpod — Best All-Rounder for Modern Flutter</h2>
+      <nav class="toc-box" aria-label="Table of Contents">
+        <p class="toc-title">Table of Contents</p>
+        <ol class="toc-list">
+          <li><a href="#problem">Why State Management Choice Matters</a></li>
+          <li><a href="#comparison">Side-by-Side Comparison Matrix</a></li>
+          <li><a href="#riverpod">Riverpod: Compile-Time Safe DI &amp; Reactive State</a></li>
+          <li><a href="#bloc">BLoC &amp; Cubit: Predictable Event-Driven Architecture</a></li>
+          <li><a href="#getx">GetX: Fast Prototyping vs Long-Term Coupling</a></li>
+          <li><a href="#troubleshooting">Common Pitfalls &amp; Troubleshooting</a></li>
+          <li><a href="#performance-security">Performance &amp; Lifecycle Considerations</a></li>
+          <li><a href="#conclusion">Decision Framework &amp; Conclusion</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="problem">1. Why State Management Choice Matters</h2>
       <p>
-        Riverpod is my default choice for new solo and mid-sized production apps. It combines dependency injection and reactive caching in one compile-time safe package.
+        In small 3-screen apps, almost any state solution looks fine. Problems appear once an app grows to 20+ screens with authenticated API calls, local database caching, form validation, and background listeners. At that point, your state management library quietly dictates:
       </p>
       <ul>
-        <li><strong>Pros:</strong> Zero <code>BuildContext</code> needed for reading providers, built-in <code>AsyncValue</code> loading/error states, automatic disposal with <code>.autoDispose</code>, and effortless test overrides.</li>
-        <li><strong>Cons:</strong> Slight learning curve around <code>ref.watch</code> vs <code>ref.read</code> vs <code>ref.listen</code>.</li>
+        <li><strong>Rebuild boundaries:</strong> Whether updating a single badge rebuilds an entire page or only the leaf widget that depends on it.</li>
+        <li><strong>Async ergonomics:</strong> How consistently loading, error, retry, and empty states are modeled across every feature.</li>
+        <li><strong>Dependency injection (DI) and disposal:</strong> Whether repositories, HTTP clients, and stream subscriptions are scoped to a screen and cleaned up automatically when the user navigates away.</li>
+        <li><strong>Testability:</strong> Whether you can swap a remote repository for a fake in unit and widget tests without spinning up the full app.</li>
       </ul>
 
-      <h2>2. BLoC / Cubit — Best for Large Enterprise Teams</h2>
+      <h2 id="comparison">2. Side-by-Side Comparison Matrix</h2>
       <p>
-        BLoC enforces strict unidirectional data flow: UI dispatches <em>Events</em>, and the BLoC emits immutable <em>States</em>. When 5+ developers work on the same codebase, BLoC's predictability prevents accidental state mutations.
+        The table below summarizes how the three libraries compare across day-to-day engineering criteria:
       </p>
-      <ul>
-        <li><strong>Pros:</strong> Crystal-clear event-to-state auditing, awesome <code>bloc_test</code> package, and strong conventions across teams.</li>
-        <li><strong>Cons:</strong> More boilerplate files (even when using <code>Cubit</code> for simpler screens).</li>
-      </ul>
-
-      <h2>3. GetX — Fastest for Prototypes, Risky at Scale</h2>
-      <p>
-        GetX bundles state management, routing, and dependency injection into a single lightweight syntax. It feels fast for small MVPs, but global static controllers (<code>Get.find()</code>) can make large codebases harder to test and debug if lifecycle rules aren't strictly enforced.
-      </p>
-
-      <div class="callout-box">
-        <strong>My Recommendation:</strong>
-        Choose <strong>Riverpod</strong> for most new Flutter apps, <strong>BLoC</strong> when joining an enterprise team that already standardizes on event-driven architecture, and reserve <strong>GetX</strong> only for quick throwaway prototypes or maintaining legacy apps.
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Criteria</th>
+              <th>Riverpod</th>
+              <th>BLoC / Cubit</th>
+              <th>GetX</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Core Model</strong></td>
+              <td>Declarative reactive providers</td>
+              <td>Explicit Events / States (or Cubit methods)</td>
+              <td>Observable controllers + service locator</td>
+            </tr>
+            <tr>
+              <td><strong>Compile-Time Safety</strong></td>
+              <td>High (no runtime <code>ProviderNotFoundException</code>)</td>
+              <td>High for states; <code>BuildContext</code> lookup at runtime</td>
+              <td>Low (relies heavily on <code>Get.find()</code> runtime lookup)</td>
+            </tr>
+            <tr>
+              <td><strong>Built-in Async State</strong></td>
+              <td>Yes (<code>AsyncValue</code> with loading/data/error)</td>
+              <td>Manual (custom sealed state or status enum)</td>
+              <td>Manual (<code>RxBool isLoading</code> or <code>StateMixin</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Boilerplate</strong></td>
+              <td>Low–Medium</td>
+              <td>Medium–High (lower with Cubit)</td>
+              <td>Very Low</td>
+            </tr>
+            <tr>
+              <td><strong>Testability</strong></td>
+              <td>Excellent (<code>ProviderContainer</code> overrides)</td>
+              <td>Excellent (<code>bloc_test</code> stream assertions)</td>
+              <td>Moderate (requires resetting global GetX state)</td>
+            </tr>
+            <tr>
+              <td><strong>Best Fit</strong></td>
+              <td>Solo apps, startups, mid-to-large modular apps</td>
+              <td>Multi-developer teams needing strict audit trails</td>
+              <td>Rapid MVPs or maintaining existing GetX apps</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+
+      <h2 id="riverpod">3. Riverpod: Compile-Time Safe DI &amp; Reactive State</h2>
+      <p>
+        Riverpod is my default recommendation for most new Flutter projects (and the pattern I cover in detail in my <a href="flutter-clean-architecture-riverpod.html">Clean Architecture with Riverpod guide</a>). Its biggest advantage is unifying dependency injection and state management without relying on Flutter's widget tree (`BuildContext`) to locate dependencies.
+      </p>
+      <p>
+        For asynchronous data fetching—like loading exam questions in NECX or inventory items in Mero Pasal—<code>AsyncNotifier</code> removes the need to manually juggle <code>isLoading</code>, <code>errorMessage</code>, and <code>data</code> booleans.
+      </p>
+      <pre><code>// product_notifier.dart (Riverpod 2.x)
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+final productListProvider =
+    AsyncNotifierProvider.autoDispose&lt;ProductListNotifier, List&lt;Product&gt;&gt;(
+  ProductListNotifier.new,
+);
+
+class ProductListNotifier extends AutoDisposeAsyncNotifier&lt;List&lt;Product&gt;&gt; {
+  @override
+  Future&lt;List&lt;Product&gt;&gt; build() async {
+    final repo = ref.watch(productRepositoryProvider);
+    return repo.fetchProducts();
+  }
+
+  Future&lt;void&gt; refresh() async {
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(
+      () =&gt; ref.read(productRepositoryProvider).fetchProducts(),
+    );
+  }
+}</code></pre>
+      <p>
+        Inside the UI, <code>ConsumerWidget</code> uses <code>AsyncValue.when</code> so every loading, error, and data branch is handled explicitly:
+      </p>
+      <pre><code>class ProductScreen extends ConsumerWidget {
+  const ProductScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final productsAsync = ref.watch(productListProvider);
+
+    return productsAsync.when(
+      loading: () =&gt; const Center(child: CircularProgressIndicator()),
+      error: (err, _) =&gt; ErrorRetryView(
+        message: err.toString(),
+        onRetry: () =&gt; ref.read(productListProvider.notifier).refresh(),
+      ),
+      data: (items) =&gt; ListView.builder(
+        itemCount: items.length,
+        itemBuilder: (_, index) =&gt; ProductTile(product: items[index]),
+      ),
+    );
+  }
+}</code></pre>
+      <p>
+        <strong>Strengths:</strong> Automatic disposal via <code>.autoDispose</code> prevents stale screen state; <code>ref.select</code> limits rebuilds to specific fields; and testing is clean because you can override <code>productRepositoryProvider</code> inside a <code>ProviderContainer</code> without touching UI widgets.
+      </p>
+
+      <h2 id="bloc">4. BLoC &amp; Cubit: Predictable Event-Driven Architecture</h2>
+      <p>
+        BLoC (Business Logic Component) separates user actions (<strong>Events</strong>) from UI snapshots (<strong>States</strong>). When multiple developers work on the same feature or when complex user flows need strict concurrency control (such as debouncing search queries or cancelling in-flight requests), BLoC's explicitness shines.
+      </p>
+      <p>
+        With Dart 3's <code>sealed</code> classes, BLoC state modeling is much cleaner than it used to be:
+      </p>
+      <pre><code>// product_bloc.dart
+sealed class ProductEvent {}
+final class LoadProducts extends ProductEvent {}
+
+sealed class ProductState {}
+final class ProductLoading extends ProductState {}
+final class ProductLoaded extends ProductState {
+  ProductLoaded(this.items);
+  final List&lt;Product&gt; items;
+}
+final class ProductFailure extends ProductState {
+  ProductFailure(this.message);
+  final String message;
+}
+
+class ProductBloc extends Bloc&lt;ProductEvent, ProductState&gt; {
+  ProductBloc(this._repo) : super(ProductLoading()) {
+    on&lt;LoadProducts&gt;(_onLoadProducts);
+  }
+
+  final ProductRepository _repo;
+
+  Future&lt;void&gt; _onLoadProducts(
+    LoadProducts event,
+    Emitter&lt;ProductState&gt; emit,
+  ) async {
+    emit(ProductLoading());
+    try {
+      final items = await _repo.fetchProducts();
+      emit(ProductLoaded(items));
+    } catch (e) {
+      emit(ProductFailure(e.toString()));
+    }
+  }
+}</code></pre>
+      <p>
+        <strong>Cubit vs full BLoC:</strong> You do not need event classes for every screen. For simple forms, toggles, or straightforward CRUD, <code>Cubit</code> lets you call methods directly while keeping <code>BlocBuilder</code>, <code>BlocListener</code>, and <code>bloc_test</code> compatibility. Reserve full <code>Bloc</code> for features that benefit from event logging or <code>bloc_concurrency</code> transformers (<code>droppable()</code>, <code>restartable()</code>).
+      </p>
+
+      <h2 id="getx">5. GetX: Fast Prototyping vs Long-Term Coupling</h2>
+      <p>
+        GetX became popular because it lets you write reactive UI with minimal setup and bundles state management, navigation, and dependency injection together:
+      </p>
+      <pre><code>class ProductController extends GetxController {
+  ProductController(this._repo);
+  final ProductRepository _repo;
+
+  final isLoading = false.obs;
+  final products = &lt;Product&gt;[].obs;
+
+  @override
+  void onInit() {
+    super.onInit();
+    fetchProducts();
+  }
+
+  Future&lt;void&gt; fetchProducts() async {
+    isLoading.value = true;
+    try {
+      products.assignAll(await _repo.fetchProducts());
+    } finally {
+      isLoading.value = false;
+    }
+  }
+}</code></pre>
+      <p>
+        <strong>Where GetX hurts at scale:</strong> Because <code>Get.put()</code> and <code>Get.find()</code> store controllers in a global static map, any widget anywhere in the app can silently reach into another feature's controller. Over time, this creates hidden dependencies, makes unit tests interfere with each other unless <code>Get.reset()</code> is called consistently, and blurs the boundary between UI navigation and business logic. If you use GetX, enforce strict <code>Bindings</code> per route and avoid calling <code>Get.find()</code> inside domain or data layers.
+      </p>
+
+      <h2 id="troubleshooting">6. Common Pitfalls &amp; Troubleshooting</h2>
+      <ul>
+        <li><strong>Using <code>ref.watch</code> inside button callbacks (Riverpod):</strong> Calling <code>ref.watch</code> inside <code>onPressed</code> causes unnecessary rebuild subscriptions or assertions. Always use <code>ref.watch</code> inside <code>build()</code>, <code>ref.read</code> inside event callbacks, and <code>ref.listen</code> for side effects like SnackBars or navigation.</li>
+        <li><strong>UI not updating after emitting a BLoC state:</strong> If your state class doesn't implement value equality (e.g., via <code>Equatable</code> or <code>freezed</code>) or if you mutate a list in-place before re-emitting the same instance, <code>BlocBuilder</code> will treat old and new states as identical and skip rebuilding. Always emit a new immutable copy (e.g., <code>List.unmodifiable(...)</code>).</li>
+        <li><strong>"Controller not found" in GetX after dialog/bottom-sheet navigation:</strong> Smart management in GetX automatically disposes controllers when it thinks a route closed. If a controller is shared across tabs or bottom sheets, bind it explicitly at the parent route level rather than calling <code>Get.put</code> inline inside <code>build()</code>.</li>
+      </ul>
+
+      <h2 id="performance-security">7. Performance &amp; Lifecycle Considerations</h2>
+      <ul>
+        <li><strong>Scope rebuilds with <code>select</code>:</strong> Both Riverpod (<code>ref.watch(provider.select((s) =&gt; s.title))</code>) and BLoC (<code>context.select</code> / <code>BlocSelector</code>) let widgets subscribe to a single field rather than an entire state object. Use this on large lists or animated screens.</li>
+        <li><strong>Clean up streams and timers:</strong> In Riverpod, register cleanup via <code>ref.onDispose(controller.dispose)</code>; in BLoC, override <code>close()</code>; in GetX, override <code>onClose()</code>. Leaked stream subscriptions are one of the most common sources of memory growth in long-running Flutter sessions.</li>
+        <li><strong>Keep secrets out of global state:</strong> Never cache raw auth tokens or sensitive user credentials in plain in-memory state objects that get logged by BLoC observers or debug prints. Keep tokens in platform-encrypted storage (such as <code>flutter_secure_storage</code>) and expose only the authenticated session status to the UI.</li>
+      </ul>
+
+      <h2 id="conclusion">8. Decision Framework &amp; Conclusion</h2>
+      <div class="callout-box">
+        <strong>Practical Rule of Thumb:</strong>
+        <ul>
+          <li>Choose <strong>Riverpod</strong> for most new Flutter apps—you get compile-time safety, built-in <code>AsyncValue</code> ergonomics, clean DI, and easy testing with minimal boilerplate.</li>
+          <li>Choose <strong>BLoC / Cubit</strong> when working in a larger team that wants strict event-to-state conventions, event transformers, and standardized code review patterns.</li>
+          <li>Choose <strong>GetX</strong> only for quick throwaway prototypes or when maintaining an existing GetX codebase where a full rewrite isn't justified.</li>
+        </ul>
+      </div>
+      <p>
+        Whichever library you pick, keep business rules and repository calls out of your widgets. Clear separation of concerns matters far more to long-term app quality than the specific state management package name in your <code>pubspec.yaml</code>.
+      </p>
+
+      <h2>References</h2>
+      <ul class="references-list">
+        <li><a href="https://riverpod.dev/docs/introduction/why_riverpod" target="_blank" rel="noopener noreferrer">Riverpod Official Documentation — Why Riverpod &amp; AsyncNotifier</a></li>
+        <li><a href="https://bloclibrary.dev/#/architecture" target="_blank" rel="noopener noreferrer">Bloc Library Official Documentation — Architecture &amp; Cubit vs Bloc</a></li>
+        <li><a href="https://docs.flutter.dev/data-and-backend/state-mgmt/options" target="_blank" rel="noopener noreferrer">Flutter Official Documentation — List of State Management Approaches</a></li>
+      </ul>
     </article>
 
     <div class="author-box">
-      <img src="../assets/assets/me_avatar.jpg" alt="Rakesh Giri">
+      <img src="../assets/assets/me_avatar.jpg" alt="Rakesh Giri" width="68" height="68" loading="lazy" decoding="async">
       <div>
-        <h3 style="margin-bottom: 0.25rem;">Written by Rakesh Giri</h3>
-        <p style="color: var(--text-muted); font-size: 0.95rem;">
-          Flutter Developer experienced in Riverpod, BLoC, GetX, Clean Architecture, and scalable mobile engineering.
+        <h3>Written by Rakesh Giri</h3>
+        <p>
+          Flutter Developer experienced in Riverpod, BLoC, GetX, Clean Architecture, and shipping production Android &amp; web applications.
         </p>
+      </div>
+    </div>
+
+    <div style="margin-top: 3rem;">
+      <h3>Related Articles</h3>
+      <div class="related-grid">
+        <a href="flutter-clean-architecture-riverpod.html" class="glass-card">
+          <h4>Clean Architecture in Flutter with Riverpod</h4>
+          <p>How to structure Data, Domain, and Presentation layers cleanly alongside Riverpod.</p>
+        </a>
+        <a href="case-studies/necx-exam-preparation-app.html" class="glass-card">
+          <h4>Case Study: NECX</h4>
+          <p>Applying Riverpod and offline-first caching in a live Flutter exam preparation app.</p>
+        </a>
       </div>
     </div>
   </main>
 
   <footer class="footer">
     <div class="container footer-content">
-      <div class="logo">
-        <span class="logo-badge">&lt;RG /&gt;</span>
-        <span>Rakesh Giri</span>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo">
+            <span class="logo-badge">&lt;RG /&gt;</span>
+            <span>Rakesh Giri</span>
+          </a>
+          <p class="footer-tagline">Flutter Developer building scalable mobile &amp; web products.</p>
+        </div>
+        <div class="footer-nav-group">
+          <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="index.html">Blog</a>
+            <a href="case-studies/">Case Studies</a>
+            <a href="../privacy-policy.html">Privacy Policy</a>
+            <a href="../terms.html">Terms of Service</a>
+          </div>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="../index.html">Home</a>
-        <a href="index.html">Blog</a>
-        <a href="../privacy-policy.html">Privacy Policy</a>
-        <a href="../terms.html">Terms of Service</a>
-        <a href="../index.html#contact">Contact</a>
+      <div class="footer-bottom">
+        <p class="footer-text">&copy; <span id="current-year">2026</span> Rakesh Giri. All rights reserved.</p>
+        <p class="footer-text">Kathmandu, Nepal &middot; girirakesh.com.np</p>
       </div>
-      <p class="footer-text">&copy; 2026 Rakesh Giri. All rights reserved.</p>
     </div>
   </footer>
 
