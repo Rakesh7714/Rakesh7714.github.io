@@ -67,11 +67,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
       projectCards.forEach(card => {
         if (filterValue === 'all') {
-          card.style.display = 'flex';
+          card.style.display = '';
         } else {
           const categories = card.getAttribute('data-category');
           if (categories && categories.includes(filterValue)) {
-            card.style.display = 'flex';
+            card.style.display = '';
           } else {
             card.style.display = 'none';
           }
