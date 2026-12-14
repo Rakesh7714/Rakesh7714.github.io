@@ -54,46 +54,64 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   if (mobileToggle && navLinks) {
+    const closeMobileMenu = (returnFocus = false) => {
+      if (!navLinks.classList.contains('active')) return;
+      navLinks.classList.remove('active');
+      setMobileMenuIcon(false);
+      if (returnFocus) mobileToggle.focus();
+    };
+
     mobileToggle.addEventListener('click', () => {
       const isOpen = navLinks.classList.toggle('active');
       setMobileMenuIcon(isOpen);
     });
 
-    // Close mobile menu on link click
-    document.querySelectorAll('.nav-link').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        setMobileMenuIcon(false);
-      });
+    // Close mobile menu on any link or CTA click inside nav
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => closeMobileMenu(false));
+    });
+
+    // Close mobile menu on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMobileMenu(true);
+    });
+
+    // Close mobile menu when clicking outside navbar
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.navbar')) closeMobileMenu(false);
     });
   }
 
   // Initial Lucide icon render across page
   renderIcons();
 
-  // Active Link on Scroll (Intersection Observer)
+  // Active Link on Scroll using IntersectionObserver
   const sections = document.querySelectorAll('section[id]');
-  const navItems = document.querySelectorAll('.nav-link');
+  const navItems = document.querySelectorAll('.nav-link[href^="#"]');
 
-  window.addEventListener('scroll', () => {
-    let current = '';
-    const scrollY = window.pageYOffset;
-
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop - 120;
-      const sectionHeight = section.offsetHeight;
-      if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-        current = section.getAttribute('id');
-      }
-    });
-
+  const setActiveNav = (id) => {
     navItems.forEach(item => {
-      item.classList.remove('active');
-      if (item.getAttribute('href') === `#${current}`) {
-        item.classList.add('active');
+      const isMatch = item.getAttribute('href') === `#${id}`;
+      item.classList.toggle('active', isMatch);
+      if (isMatch) {
+        item.setAttribute('aria-current', 'true');
+      } else {
+        item.removeAttribute('aria-current');
       }
     });
-  });
+  };
+
+  if (sections.length && navItems.length && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setActiveNav(entry.target.getAttribute('id'));
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+
+    sections.forEach(section => observer.observe(section));
+  }
 
   // Project Filtering Tabs
   const filterBtns = document.querySelectorAll('.filter-btn');
