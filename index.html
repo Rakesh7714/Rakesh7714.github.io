@@ -43,7 +43,7 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
 
   <!-- JSON-LD Structured Data Schema -->
   <script type="application/ld+json">
@@ -475,43 +475,100 @@
     <section class="section" id="projects">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">Portfolio Showcase</span>
+          <span class="section-tag">Engineering Work</span>
           <h2 class="section-title">Featured Projects</h2>
-          <p class="section-subtitle">Production apps live on Google Play Store &amp; cutting-edge web applications</p>
+          <p class="section-subtitle">Production mobile applications shipped to Google Play Store alongside client deliveries and technical experiments.</p>
         </div>
 
         <!-- Filter Tabs -->
         <div class="project-filter-tabs">
           <button class="filter-btn active" data-filter="all">All Projects <span class="tab-count">9</span></button>
           <button class="filter-btn" data-filter="playstore">Play Store Live <span class="tab-count">6</span></button>
-          <button class="filter-btn" data-filter="client">Client Apps <span class="tab-count">5</span></button>
-          <button class="filter-btn" data-filter="web">Web &amp; Tools <span class="tab-count">3</span></button>
+          <button class="filter-btn" data-filter="personal">Personal Products <span class="tab-count">4</span></button>
+          <button class="filter-btn" data-filter="client">Client Projects <span class="tab-count">3</span></button>
+          <button class="filter-btn" data-filter="web">Experimental &amp; UI <span class="tab-count">3</span></button>
         </div>
 
         <div class="projects-grid">
-          <!-- Project 1: NECX -->
-          <div class="project-card" data-category="playstore">
-            <div class="project-thumbnail logo-showcase">
-              <img src="assets/assets/projects/necx.png" alt="NECX - Nepal Engineering Council Exam Preparation App">
+          <!-- Flagship 1: NECX -->
+          <article class="project-card flagship" data-category="playstore personal">
+            <div class="project-thumbnail shots-stage">
+              <img src="assets/assets/projects/shots/necx_1.png" alt="NECX App Home and Quiz Interface" loading="lazy">
+              <img src="assets/assets/projects/shots/necx_2.png" alt="NECX Study Notes and Exam Practice Screen" loading="lazy">
             </div>
             <div class="project-content">
-              <div class="project-title-row">
-                <h3 class="project-title">NECX – Nepal Engineering Council Prep</h3>
+              <div class="project-badges-row">
+                <span class="project-type-pill">Personal Product</span>
                 <span class="project-status-pill live"><i data-lucide="play"></i> Live on Play Store</span>
               </div>
+              <h3 class="project-title">NECX – Nepal Engineering Council Exam Prep</h3>
               <p class="project-desc">
-                Designed, developed, and independently published a comprehensive educational Flutter application for engineering students preparing for the Nepal Engineering Council license exam with quizzes, study notes, past questions, and study reminders.
+                Solves fragmented exam preparation for Nepali engineering graduates by unifying syllabus-aligned quizzes, past question banks, study notes, and scheduled study reminders into one mobile app. Built end-to-end with authentication, cloud sync, and push notifications.
               </p>
+              <div class="project-meta-grid">
+                <div class="project-meta-item">
+                  <span class="project-meta-label">My Role</span>
+                  <span class="project-meta-value">Solo Developer &amp; Publisher</span>
+                </div>
+                <div class="project-meta-item">
+                  <span class="project-meta-label">Deployment</span>
+                  <span class="project-meta-value">Google Play Store</span>
+                </div>
+              </div>
               <div class="project-tech-stack">
                 <span class="tech-tag">Flutter</span>
                 <span class="tech-tag">Dart</span>
-                <span class="tech-tag">Firebase Auth</span>
-                <span class="tech-tag">Supabase</span>
                 <span class="tech-tag">Riverpod</span>
+                <span class="tech-tag">Firebase Auth</span>
+                <span class="tech-tag">Firestore</span>
+                <span class="tech-tag">Supabase</span>
                 <span class="tech-tag">FCM</span>
               </div>
               <div class="project-actions">
                 <a href="https://play.google.com/store/apps/details?id=app.rakesh.NecX&hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  <span>View on Play Store</span> <i data-lucide="arrow-right"></i>
+                </a>
+                <a href="blog/flutter-clean-architecture-riverpod.html" class="btn btn-secondary">
+                  <span>Architecture Notes</span> <i data-lucide="arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flagship 2: Paisa Aayo -->
+          <article class="project-card flagship" data-category="playstore personal">
+            <div class="project-thumbnail shots-stage">
+              <img src="assets/assets/projects/shots/paisa_aayo_1.png" alt="Paisa Aayo Payment Voice Alert Dashboard" loading="lazy">
+              <img src="assets/assets/projects/shots/paisa_aayo_2.png" alt="Paisa Aayo Transaction History and Settings" loading="lazy">
+            </div>
+            <div class="project-content">
+              <div class="project-badges-row">
+                <span class="project-type-pill">Personal Product</span>
+                <span class="project-status-pill live"><i data-lucide="play"></i> Live on Play Store</span>
+              </div>
+              <h3 class="project-title">Paisa Aayo – Payment Notification Speaker</h3>
+              <p class="project-desc">
+                Eliminates the need for dedicated hardware payment soundboxes for small Nepali merchants by listening to incoming eSewa, Khalti, Fonepay, and bank QR notifications in the background and announcing received amounts aloud via Text-to-Speech.
+              </p>
+              <div class="project-meta-grid">
+                <div class="project-meta-item">
+                  <span class="project-meta-label">My Role</span>
+                  <span class="project-meta-value">Solo Developer &amp; Publisher</span>
+                </div>
+                <div class="project-meta-item">
+                  <span class="project-meta-label">Deployment</span>
+                  <span class="project-meta-value">Google Play Store</span>
+                </div>
+              </div>
+              <div class="project-tech-stack">
+                <span class="tech-tag">Flutter</span>
+                <span class="tech-tag">Dart</span>
+                <span class="tech-tag">Notification Listener</span>
+                <span class="tech-tag">Text-to-Speech</span>
+                <span class="tech-tag">Background Service</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://play.google.com/store/apps/details?id=com.rakesh.paisa_aayo" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
                   <span>View on Play Store</span> <i data-lucide="arrow-right"></i>
                 </a>
                 <a href="https://github.com/Rakesh7714" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
@@ -519,25 +576,81 @@
                 </a>
               </div>
             </div>
-          </div>
+          </article>
 
-          <!-- Project 2: Sargam FM -->
-          <div class="project-card" data-category="playstore client">
-            <div class="project-thumbnail logo-showcase">
-              <img src="assets/assets/projects/sargam_fm.png" alt="Sargam FM Live Radio Streaming App">
+          <!-- Flagship 3: Mero Pasal -->
+          <article class="project-card flagship" data-category="playstore personal">
+            <div class="project-thumbnail shots-stage">
+              <img src="assets/assets/projects/shots/meropasal_1.png" alt="Mero Pasal Inventory Dashboard Screenshot" loading="lazy">
+              <img src="assets/assets/projects/shots/meropasal_2.png" alt="Mero Pasal Sales and Stock Management Screen" loading="lazy">
             </div>
             <div class="project-content">
-              <div class="project-title-row">
-                <h3 class="project-title">Sargam FM – Live Radio Streaming</h3>
+              <div class="project-badges-row">
+                <span class="project-type-pill">Personal Product</span>
                 <span class="project-status-pill live"><i data-lucide="play"></i> Live on Play Store</span>
               </div>
+              <h3 class="project-title">Mero Pasal – Shop Inventory &amp; Sales</h3>
               <p class="project-desc">
-                Developed and delivered a production Flutter-based live radio streaming app for a client radio station from specification to launch with background audio playback, lock-screen media controls, and responsive branding.
+                Replaces manual paper ledgers for retail shopkeepers with a mobile inventory, billing, and daily sales tracking system. Built product stock alerts, customer credit (khata) tracking, and profit summaries.
               </p>
+              <div class="project-meta-grid">
+                <div class="project-meta-item">
+                  <span class="project-meta-label">My Role</span>
+                  <span class="project-meta-value">Solo Developer &amp; Publisher</span>
+                </div>
+                <div class="project-meta-item">
+                  <span class="project-meta-label">Deployment</span>
+                  <span class="project-meta-value">Google Play Store</span>
+                </div>
+              </div>
               <div class="project-tech-stack">
                 <span class="tech-tag">Flutter</span>
-                <span class="tech-tag">Audio Streaming</span>
-                <span class="tech-tag">Background Service</span>
+                <span class="tech-tag">Dart</span>
+                <span class="tech-tag">Inventory POS</span>
+                <span class="tech-tag">Firebase</span>
+                <span class="tech-tag">Local Storage</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://play.google.com/store/apps/details?id=com.rakesh.meropasal&hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  <span>View on Play Store</span> <i data-lucide="arrow-right"></i>
+                </a>
+                <a href="https://github.com/Rakesh7714" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                  <span>GitHub</span> <i data-lucide="arrow-up-right"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flagship 4: Radio Sargam FM -->
+          <article class="project-card flagship" data-category="playstore client">
+            <div class="project-thumbnail shots-stage">
+              <img src="assets/assets/projects/shots/sargamfm_1.png" alt="Radio Sargam FM Live Player Screen" loading="lazy">
+              <img src="assets/assets/projects/shots/sargamfm_2.png" alt="Radio Sargam FM Station Schedule and Interface" loading="lazy">
+            </div>
+            <div class="project-content">
+              <div class="project-badges-row">
+                <span class="project-type-pill">Client Project</span>
+                <span class="project-status-pill live"><i data-lucide="play"></i> Live on Play Store</span>
+              </div>
+              <h3 class="project-title">Radio Sargam FM – Live Audio Streaming</h3>
+              <p class="project-desc">
+                Built a production mobile streaming app for a regional radio broadcaster from specification to Play Store launch. Implemented uninterrupted background audio playback, lock-screen media controls, and automatic stream reconnection.
+              </p>
+              <div class="project-meta-grid">
+                <div class="project-meta-item">
+                  <span class="project-meta-label">My Role</span>
+                  <span class="project-meta-value">Lead Mobile Developer</span>
+                </div>
+                <div class="project-meta-item">
+                  <span class="project-meta-label">Deployment</span>
+                  <span class="project-meta-value">Google Play Store</span>
+                </div>
+              </div>
+              <div class="project-tech-stack">
+                <span class="tech-tag">Flutter</span>
+                <span class="tech-tag">Dart</span>
+                <span class="tech-tag">just_audio</span>
+                <span class="tech-tag">audio_service</span>
                 <span class="tech-tag">Firebase</span>
               </div>
               <div class="project-actions">
@@ -545,25 +658,37 @@
                   <span>View on Play Store</span> <i data-lucide="arrow-right"></i>
                 </a>
                 <a href="blog/flutter-audio-streaming-sargam-fm.html" class="btn btn-secondary">
-                  <span>Case Study</span> <i data-lucide="arrow-right"></i>
+                  <span>Read Case Study</span> <i data-lucide="arrow-right"></i>
                 </a>
               </div>
             </div>
-          </div>
+          </article>
 
-          <!-- Project 3: Bainabatta -->
-          <div class="project-card" data-category="playstore client">
-            <div class="project-thumbnail logo-showcase">
-              <img src="assets/assets/projects/bainabatta.png?v=2" alt="Bainabatta E-Commerce App">
+          <!-- Project 5: Bainabatta -->
+          <article class="project-card" data-category="playstore client">
+            <div class="project-thumbnail shots-stage">
+              <img src="assets/assets/projects/shots/bainabatta_1.png" alt="Bainabatta E-Commerce App Screenshot" loading="lazy">
+              <img src="assets/assets/projects/bainabatta.png?v=2" alt="Bainabatta App Branding" loading="lazy">
             </div>
             <div class="project-content">
-              <div class="project-title-row">
-                <h3 class="project-title">Bainabatta – Live E-Commerce App</h3>
+              <div class="project-badges-row">
+                <span class="project-type-pill">Client Project</span>
                 <span class="project-status-pill live"><i data-lucide="play"></i> Live on Play Store</span>
               </div>
+              <h3 class="project-title">Bainabatta – Commercial E-Commerce App</h3>
               <p class="project-desc">
-                Contributed to a live commercial e-commerce application actively used by real customers on Google Play Store, redesigning key UI flows, integrating REST APIs, and resolving production stability issues.
+                Contributed to a live e-commerce mobile app by redesigning core shopping UI screens for visual consistency, integrating REST API endpoints, and resolving production stability bugs.
               </p>
+              <div class="project-meta-grid">
+                <div class="project-meta-item">
+                  <span class="project-meta-label">My Role</span>
+                  <span class="project-meta-value">Flutter Developer</span>
+                </div>
+                <div class="project-meta-item">
+                  <span class="project-meta-label">Deployment</span>
+                  <span class="project-meta-value">Google Play Store</span>
+                </div>
+              </div>
               <div class="project-tech-stack">
                 <span class="tech-tag">Flutter</span>
                 <span class="tech-tag">REST API</span>
@@ -579,21 +704,33 @@
                 </a>
               </div>
             </div>
-          </div>
+          </article>
 
-          <!-- Project 4: MediReminder -->
-          <div class="project-card" data-category="playstore">
-            <div class="project-thumbnail logo-showcase">
-              <img src="assets/assets/projects/medireminder.png" alt="MediReminder Medicine Reminder App">
+          <!-- Project 6: MediReminder -->
+          <article class="project-card" data-category="playstore personal">
+            <div class="project-thumbnail shots-stage">
+              <img src="assets/assets/projects/shots/medireminder_1.png" alt="MediReminder Schedule Interface" loading="lazy">
+              <img src="assets/assets/projects/medireminder.png" alt="MediReminder App Icon" loading="lazy">
             </div>
             <div class="project-content">
-              <div class="project-title-row">
-                <h3 class="project-title">MediReminder – Medicine Reminder App</h3>
+              <div class="project-badges-row">
+                <span class="project-type-pill">Personal Product</span>
                 <span class="project-status-pill live"><i data-lucide="play"></i> Live on Play Store</span>
               </div>
+              <h3 class="project-title">MediReminder – Medicine Reminder App</h3>
               <p class="project-desc">
-                Smart medication scheduling and health reminder Flutter app helping patients track daily prescriptions, dosage timings, refill alerts, and intake history with reliable local notifications.
+                Helps patients adhere to daily prescriptions with recurring dosage schedules, refill alerts, and local intake logs backed by offline persistence and local notifications.
               </p>
+              <div class="project-meta-grid">
+                <div class="project-meta-item">
+                  <span class="project-meta-label">My Role</span>
+                  <span class="project-meta-value">Solo Developer &amp; Publisher</span>
+                </div>
+                <div class="project-meta-item">
+                  <span class="project-meta-label">Deployment</span>
+                  <span class="project-meta-value">Google Play Store</span>
+                </div>
+              </div>
               <div class="project-tech-stack">
                 <span class="tech-tag">Flutter</span>
                 <span class="tech-tag">Dart</span>
@@ -609,81 +746,32 @@
                 </a>
               </div>
             </div>
-          </div>
-
-          <!-- Project 5: Mero Pasal -->
-          <div class="project-card" data-category="playstore client">
-            <div class="project-thumbnail logo-showcase">
-              <img src="assets/assets/projects/meropasal.jpg" alt="Mero Pasal Shop Inventory Management System">
-            </div>
-            <div class="project-content">
-              <div class="project-title-row">
-                <h3 class="project-title">Mero Pasal – Shop Inventory System</h3>
-                <span class="project-status-pill live"><i data-lucide="play"></i> Live on Play Store</span>
-              </div>
-              <p class="project-desc">
-                Complete shop inventory, sales, stock tracking, and billing management application built for retail shopkeepers in Nepal to manage daily khata, product stock levels, and profit reports.
-              </p>
-              <div class="project-tech-stack">
-                <span class="tech-tag">Flutter</span>
-                <span class="tech-tag">Inventory POS</span>
-                <span class="tech-tag">Firebase / REST</span>
-                <span class="tech-tag">Reports</span>
-              </div>
-              <div class="project-actions">
-                <a href="https://play.google.com/store/apps/details?id=com.rakesh.meropasal&hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                  <span>View on Play Store</span> <i data-lucide="arrow-right"></i>
-                </a>
-                <a href="https://github.com/Rakesh7714" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                  <span>GitHub</span> <i data-lucide="arrow-up-right"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 6: Paisa Aayo -->
-          <div class="project-card" data-category="playstore client">
-            <div class="project-thumbnail logo-showcase">
-              <img src="assets/assets/projects/paisa_aayo.png?v=2" alt="Paisa Aayo - Payment Speaker Nepal App">
-            </div>
-            <div class="project-content">
-              <div class="project-title-row">
-                <h3 class="project-title">Paisa Aayo – Payment Speaker Nepal</h3>
-                <span class="project-status-pill live"><i data-lucide="play"></i> Live on Play Store</span>
-              </div>
-              <p class="project-desc">
-                Digital payment voice alert soundbox app built for Nepali merchants. Instantly reads incoming eSewa, Khalti, Fonepay, and bank QR payment notifications aloud in clear Nepali and English voice.
-              </p>
-              <div class="project-tech-stack">
-                <span class="tech-tag">Flutter</span>
-                <span class="tech-tag">Notification Listener</span>
-                <span class="tech-tag">Text-to-Speech</span>
-                <span class="tech-tag">Background Service</span>
-              </div>
-              <div class="project-actions">
-                <a href="https://play.google.com/store/apps/details?id=com.rakesh.paisa_aayo" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                  <span>View on Play Store</span> <i data-lucide="arrow-right"></i>
-                </a>
-                <a href="https://github.com/Rakesh7714" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                  <span>GitHub</span> <i data-lucide="arrow-up-right"></i>
-                </a>
-              </div>
-            </div>
-          </div>
+          </article>
 
           <!-- Project 7: HamroBusTicket UI -->
-          <div class="project-card" data-category="client web">
+          <article class="project-card" data-category="client web">
             <div class="project-thumbnail">
-              <img src="assets/assets/projects/busticket.png" alt="HamroBusTicket Booking System">
+              <img src="assets/assets/projects/busticket.png" alt="HamroBusTicket Booking System UI" loading="lazy">
             </div>
             <div class="project-content">
-              <div class="project-title-row">
-                <h3 class="project-title">HamroBusTicket – Booking System UI</h3>
-                <span class="project-status-pill experimental">UI Concept</span>
+              <div class="project-badges-row">
+                <span class="project-type-pill">Client Project</span>
+                <span class="project-status-pill experimental">UI Architecture</span>
               </div>
+              <h3 class="project-title">HamroBusTicket – Booking System UI</h3>
               <p class="project-desc">
-                Modern UI/UX architecture and responsive booking interface designed for seamless bus ticket reservations, interactive seat selection, and digital ticket generation.
+                Designed a responsive bus ticket reservation interface featuring interactive seat-matrix selection, route filtering, and digital ticket generation workflows.
               </p>
+              <div class="project-meta-grid">
+                <div class="project-meta-item">
+                  <span class="project-meta-label">My Role</span>
+                  <span class="project-meta-value">Flutter UI Developer</span>
+                </div>
+                <div class="project-meta-item">
+                  <span class="project-meta-label">Deployment</span>
+                  <span class="project-meta-value">GitHub Repository</span>
+                </div>
+              </div>
               <div class="project-tech-stack">
                 <span class="tech-tag">Flutter</span>
                 <span class="tech-tag">Seat Matrix UI</span>
@@ -695,21 +783,32 @@
                 </a>
               </div>
             </div>
-          </div>
+          </article>
 
-          <!-- Project 8: ChatGPT AI Clone -->
-          <div class="project-card" data-category="web">
+          <!-- Project 8: ChatGPT AI Assistant -->
+          <article class="project-card" data-category="web">
             <div class="project-thumbnail">
-              <img src="assets/assets/projects/chatgptc.png" alt="ChatGPT Clone AI Application">
+              <img src="assets/assets/projects/chatgptc.png" alt="ChatGPT AI Assistant Flutter App" loading="lazy">
             </div>
             <div class="project-content">
-              <div class="project-title-row">
-                <h3 class="project-title">ChatGPT AI Assistant Application</h3>
-                <span class="project-status-pill experimental">Experimental</span>
+              <div class="project-badges-row">
+                <span class="project-type-pill">Experimental</span>
+                <span class="project-status-pill experimental">AI Prototype</span>
               </div>
+              <h3 class="project-title">ChatGPT AI Assistant Application</h3>
               <p class="project-desc">
-                Interactive conversational AI application integrating LLM API endpoints with real-time token streaming, markdown parsing, and customizable model parameters.
+                Built a conversational AI client integrating LLM endpoints with real-time Server-Sent Events (SSE) token streaming, markdown code rendering, and prompt controls.
               </p>
+              <div class="project-meta-grid">
+                <div class="project-meta-item">
+                  <span class="project-meta-label">My Role</span>
+                  <span class="project-meta-value">Solo Developer</span>
+                </div>
+                <div class="project-meta-item">
+                  <span class="project-meta-label">Deployment</span>
+                  <span class="project-meta-value">Open Source Prototype</span>
+                </div>
+              </div>
               <div class="project-tech-stack">
                 <span class="tech-tag">Flutter</span>
                 <span class="tech-tag">LLM Streaming</span>
@@ -725,21 +824,32 @@
                 </a>
               </div>
             </div>
-          </div>
+          </article>
 
-          <!-- Project 9: COVID Tracker -->
-          <div class="project-card" data-category="web">
+          <!-- Project 9: COVID-19 Live Tracker -->
+          <article class="project-card" data-category="web">
             <div class="project-thumbnail">
-              <img src="assets/assets/projects/coronaApp.jpeg" alt="COVID-19 Tracker App">
+              <img src="assets/assets/projects/coronaApp.jpeg" alt="COVID-19 Live Tracker Flutter App" loading="lazy">
             </div>
             <div class="project-content">
-              <div class="project-title-row">
-                <h3 class="project-title">COVID-19 Live Tracker &amp; Analytics</h3>
-                <span class="project-status-pill experimental">Open Source</span>
+              <div class="project-badges-row">
+                <span class="project-type-pill">Open Source</span>
+                <span class="project-status-pill experimental">GitHub Project</span>
               </div>
+              <h3 class="project-title">COVID-19 Live Tracker &amp; Analytics</h3>
               <p class="project-desc">
-                Real-time pandemic case tracking application leveraging global health APIs to display interactive country charts, statistical forecasts, and health advisories.
+                Developed a public health data visualization app consuming global REST APIs to render country-level case statistics, interactive charts, and regional breakdowns.
               </p>
+              <div class="project-meta-grid">
+                <div class="project-meta-item">
+                  <span class="project-meta-label">My Role</span>
+                  <span class="project-meta-value">Solo Developer</span>
+                </div>
+                <div class="project-meta-item">
+                  <span class="project-meta-label">Deployment</span>
+                  <span class="project-meta-value">GitHub Repository</span>
+                </div>
+              </div>
               <div class="project-tech-stack">
                 <span class="tech-tag">Flutter</span>
                 <span class="tech-tag">REST API</span>
@@ -752,7 +862,7 @@
                 </a>
               </div>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1004,6 +1114,6 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>
