@@ -43,7 +43,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 
   <!-- JSON-LD Structured Data Schema -->
   <script type="application/ld+json">
@@ -91,9 +91,14 @@
         </ul>
       </nav>
 
-      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
-        <i class="fas fa-bars"></i>
-      </button>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Light and Dark Theme" title="Switch Theme">
+          <i class="fas fa-sun"></i>
+        </button>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -720,7 +725,7 @@
           <p class="section-subtitle">Deep dives into mobile architecture, real-time streaming, and cloud integration</p>
         </div>
 
-        <div class="articles-grid">
+        <div class="articles-grid-home">
           <!-- Article 1 -->
           <article class="glass-card article-card">
             <div class="article-meta">
@@ -765,56 +770,11 @@
               Read Complete Article <i class="fas fa-arrow-right"></i>
             </a>
           </article>
-
-          <!-- Article 4 -->
-          <article class="glass-card article-card">
-            <div class="article-meta">
-              <span><i class="fas fa-calendar-alt"></i> Dec 2026</span>
-              <span><i class="fas fa-clock"></i> 7 min read</span>
-            </div>
-            <h3 class="article-title">Backend Strategy for Mobile Developers: Firebase vs Supabase vs Django REST</h3>
-            <p class="article-excerpt">
-              A practical comparison for mobile architects when deciding between Backend-as-a-Service (BaaS) and custom backend frameworks like Django REST Framework for scalability and security.
-            </p>
-            <a href="blog/firebase-vs-supabase-vs-django-rest.html" class="article-read-more">
-              Read Complete Article <i class="fas fa-arrow-right"></i>
-            </a>
-          </article>
-
-          <!-- Article 5 -->
-          <article class="glass-card article-card">
-            <div class="article-meta">
-              <span><i class="fas fa-calendar-alt"></i> Dec 2026</span>
-              <span><i class="fas fa-clock"></i> 9 min read</span>
-            </div>
-            <h3 class="article-title">Google Play Store Publishing &amp; App Signing Checklist for Flutter</h3>
-            <p class="article-excerpt">
-              A complete pre-launch checklist covering upload keystores, R8 shrinking, App Bundles (.aab), Data Safety declarations, and avoiding common Play Store rejections.
-            </p>
-            <a href="blog/google-play-store-publishing-checklist.html" class="article-read-more">
-              Read Complete Article <i class="fas fa-arrow-right"></i>
-            </a>
-          </article>
-
-          <!-- Article 6 -->
-          <article class="glass-card article-card">
-            <div class="article-meta">
-              <span><i class="fas fa-calendar-alt"></i> Dec 2026</span>
-              <span><i class="fas fa-clock"></i> 7 min read</span>
-            </div>
-            <h3 class="article-title">Riverpod vs BLoC vs GetX: Choosing Flutter State Management</h3>
-            <p class="article-excerpt">
-              An objective comparison of boilerplate, compile-time safety, unit testing, and team scalability across Flutter's three most widely used state management libraries.
-            </p>
-            <a href="blog/flutter-state-management-riverpod-bloc-getx.html" class="article-read-more">
-              Read Complete Article <i class="fas fa-arrow-right"></i>
-            </a>
-          </article>
         </div>
 
         <div style="text-align: center; margin-top: 2.5rem;">
           <a href="blog/" class="btn-cta">
-            <i class="fas fa-book-open"></i> Browse All Engineering Articles
+            <i class="fas fa-book-open"></i> Explore More Articles <i class="fas fa-arrow-right"></i>
           </a>
         </div>
       </div>
@@ -994,6 +954,6 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

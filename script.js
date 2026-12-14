@@ -2,7 +2,40 @@
    RAKESH GIRI - PORTFOLIO INTERACTIVITY SCRIPT
    ========================================================================== */
 
+// Apply saved theme immediately to avoid flash
+(() => {
+  const savedTheme = localStorage.getItem('theme') || 'dark';
+  if (savedTheme === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
+  // Light / Dark Theme Toggle
+  const themeToggle = document.getElementById('theme-toggle');
+  const updateThemeIcon = (theme) => {
+    if (!themeToggle) return;
+    const icon = themeToggle.querySelector('i');
+    if (!icon) return;
+    icon.className = theme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+  };
+
+  updateThemeIcon(document.documentElement.getAttribute('data-theme') || 'dark');
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'light' ? 'dark' : 'light';
+      if (next === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      localStorage.setItem('theme', next);
+      updateThemeIcon(next);
+    });
+  }
+
   // Mobile Navigation Drawer Toggle
   const mobileToggle = document.getElementById('mobile-toggle');
   const navLinks = document.getElementById('nav-links');
